@@ -1,0 +1,233 @@
+/* =========================================
+   1. GLOBAL STYLES & BACKGROUND
+   ========================================= */
+html { 
+  scroll-behavior: smooth; 
+  scroll-padding-top: 110px; 
+}
+
+/* Background: lavender + graph paper grid + pastel aurora glows */
+body {
+  background:
+    radial-gradient(circle at 8% 10%, rgba(244,184,216,.8), transparent 30%),
+    radial-gradient(circle at 92% 60%, rgba(150,196,255,.85), transparent 35%),
+    linear-gradient(rgba(255,255,255,.6) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(255,255,255,.6) 1px, transparent 1px) 0 0 / 40px 40px,
+    #D8DCFF;
+  background-attachment: fixed;
+}
+
+.dark body {
+  background:
+    radial-gradient(circle at 8% 10%, rgba(244,184,216,.25), transparent 30%),
+    radial-gradient(circle at 92% 60%, rgba(150,196,255,.25), transparent 35%),
+    linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px) 0 0 / 40px 40px,
+    #2A2E63;
+  background-attachment: fixed;
+}
+
+/* =========================================
+   2. DECORATIONS & ANIMATIONS (GENERAL)
+   ========================================= */
+.chk { 
+  position: absolute; width: 120px; height: 120px; opacity: .8; pointer-events: none;
+  background: repeating-conic-gradient(#1E224A 0 25%, #fff 0 50%) 0 0 / 30px 30px; 
+}
+.sp  { position: absolute; color: #fff; font-size: 2.6rem; line-height: 1; pointer-events: none; animation: twinkle 3s ease-in-out infinite; }
+.stk { position: absolute; font-size: 4rem; pointer-events: none; animation: float 4s ease-in-out infinite; }
+
+@keyframes twinkle { 50% { transform: scale(.7) rotate(20deg); opacity: .6; } }
+@keyframes float   { 50% { transform: translateY(-12px) rotate(8deg); } }
+
+@media (prefers-reduced-motion: reduce) { 
+  .sp, .stk { animation: none; } 
+  html { scroll-behavior: auto; } 
+}
+
+/* =========================================
+   3. SKILL CAROUSEL & HOVER EFFECTS
+   ========================================= */
+@keyframes slideInLeft {
+  from { transform: translateX(40px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(-40px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.slide-left { animation: slideInLeft 0.35s ease-out forwards; }
+.slide-right { animation: slideInRight 0.35s ease-out forwards; }
+
+.skill-card {
+  position: relative;
+  overflow: visible !important; /* Biar partikel bunga/kupu bebas terbang keluar kotak */
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Animasi Bunga & Kupu-kupu Berhamburan saat di-hover */
+@keyframes fly1 {
+  0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translate(-65px, -75px) scale(1.3) rotate(-30deg); opacity: 0; }
+}
+
+@keyframes fly2 {
+  0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translate(70px, -80px) scale(1.3) rotate(25deg); opacity: 0; }
+}
+
+@keyframes fly3 {
+  0% { transform: translate(0, 0) scale(0.4) rotate(0deg); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translate(-25px, -100px) scale(1.2) rotate(-45deg); opacity: 0; }
+}
+
+@keyframes fly4 {
+  0% { transform: translate(0, 0) scale(0.4) rotate(0deg); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: translate(35px, -90px) scale(1.2) rotate(40deg); opacity: 0; }
+}
+
+/* Partikel Bunga & Kupu-kupu */
+.skill-card::before,
+.skill-card::after {
+  position: absolute;
+  bottom: 30%;
+  left: 50%;
+  font-size: 1.3rem;
+  pointer-events: none;
+  opacity: 0;
+  content: '';
+}
+
+.skill-card:hover::before {
+  content: '🌸';
+  animation: fly1 1s ease-in-out infinite;
+}
+
+.skill-card:hover::after {
+  content: '🦋';
+  animation: fly2 1s ease-in-out infinite 0.2s;
+}
+
+.skill-card:hover .skill-card-extra:nth-of-type(1) { 
+  content: '🦋'; 
+  animation: fly3 1.1s ease-in-out infinite 0.4s; 
+  opacity: 1; 
+}
+
+.skill-card:hover .skill-card-extra:nth-of-type(2) { 
+  content: '🌸'; 
+  animation: fly4 1.1s ease-in-out infinite 0.6s; 
+  opacity: 1; 
+}
+
+/* Sembunyikan scrollbar bawaan browser tapi tetap bisa digeser */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+/* =========================================
+   SCRAPBOOK / BINDER PAPER PROJECTS
+   ========================================= */
+.paper-card {
+  position: relative;
+  /* Efek lubang-lubang binder di sisi kiri kertas */
+  background-image: radial-gradient(circle at 14px 22px, #1E224A 6px, transparent 7px);
+  background-size: 100% 34px;
+  background-repeat: repeat-y;
+  padding-left: 34px !important;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  isolation: isolate; /* Supaya efek hover tidak nular ke kartu sebelah */
+}
+
+.dark .paper-card {
+  background-image: radial-gradient(circle at 14px 22px, #0F1230 6px, transparent 7px);
+}
+
+/* Penjepit Kertas (Binder Clip) Pink di Atas Tengah */
+.binder-clip {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 22px;
+  background-color: #F4B8D8;
+  border: 3px solid #1E224A;
+  border-radius: 6px;
+  box-shadow: 0 3px 0 #1E224A;
+  z-index: 20;
+}
+
+/* Kawat pegangan penjepit kertas di atasnya */
+.binder-clip::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 12px;
+  border: 3px solid #1E224A;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+}
+/* =========================================
+   5. INTERACTIVE ARCHIVE DECK (CERTIFICATES)
+   ========================================= */
+.cert-deck-card {
+  transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Efek saat salah satu kartu disentuh, kartu lain agak meredup biar fokus */
+#certGrid:hover .cert-deck-card:not(:hover) {
+  opacity: 0.7;
+  transform: scale(0.96);
+}
+/* Animasi kupu-kupu terbang dari kanan ke kiri dengan sedikit meliuk */
+@keyframes flyRightToLeft {
+  0% {
+    transform: translate(100vw, 0px) scale(0.8) rotate(-15deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-100vw, -40px) scale(1) rotate(15deg);
+    opacity: 0;
+  }
+}
+
+.butterfly-fly {
+  position: absolute;
+  font-size: 1.5rem;
+  pointer-events: none;
+  animation: flyRightToLeft 8s linear infinite;
+}
+/* =========================================
+   6. FLOATING STICKERS & GUESTBOOK DECORATIONS
+   ========================================= */
+@keyframes floatSticker {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+.floating-sticker {
+  position: absolute;
+  pointer-events: none;
+  font-size: 2.5rem;
+  animation: floatSticker 4s ease-in-out infinite;
+  z-index: 10;
+}
