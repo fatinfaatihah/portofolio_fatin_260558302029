@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Patrick+Hand&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600..900;1,600..900&family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,600..900;1,600..900&family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
   <script>if(localStorage.theme==='dark'||(!localStorage.theme&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')</script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -24,7 +24,7 @@
       } }
     }
   </script>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=7">
   <style type="text/tailwindcss">
     @layer components {
       .win   { @apply bg-white dark:bg-[#363B78] border-4 border-navy rounded-2xl shadow-[10px_10px_0_#1E224A] dark:shadow-[10px_10px_0_#0F1230] overflow-hidden; }
@@ -42,10 +42,10 @@
 </head>
 <body class="font-sans text-navy dark:text-[#F2F3FF] leading-relaxed">
 
-  <!-- NAVBAR -->
+  <!-- NAVBAR (DARK MODE SEJAJAR LEAVE A NOTE) -->
   <nav class="sticky top-0 z-30 bg-pinky border-b-4 border-navy text-navy">
-    <div class="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between gap-4">
-      <a href="#top" class="font-serif italic font-extrabold text-2xl">Fatin - Portofolio</a>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="#top" class="font-serif italic font-extrabold text-xl sm:text-2xl truncate">Fatin - Portofolio</a>
       <div class="hidden md:flex gap-6 font-bold">
         <a href="#about" class="hover:underline decoration-wavy">About</a>
         <a href="#stack" class="hover:underline decoration-wavy">Tech Stack</a>
@@ -53,17 +53,18 @@
         <a href="#certs" class="hover:underline decoration-wavy">Certificates</a>
         <a href="#contact" class="hover:underline decoration-wavy">Contact</a>
       </div>
-    <button type="button" onclick="toggleNoteModal(event)" class="btn btn-sm !bg-white">Leave a Note ✏️</button>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="toggleNoteModal(event)" class="btn btn-sm !bg-white !px-3.5 !py-1.5 text-xs sm:text-sm">Leave a Note ✏️</button>
+        <button id="themeBtn" type="button" aria-label="Toggle theme" class="btn btn-sm !bg-sky2 !px-3 !py-1.5 text-xs sm:text-sm">🌙</button>
+      </div>
     </div>
-    <div class="md:hidden flex gap-5 overflow-x-auto px-6 pb-2 text-sm font-bold whitespace-nowrap">
+    <div class="md:hidden flex gap-5 overflow-x-auto px-4 pb-2 text-sm font-bold whitespace-nowrap">
       <a href="#about">About</a><a href="#stack">Tech Stack</a><a href="#projects">Projects</a><a href="#certs">Certificates</a><a href="#contact">Contact</a>
     </div>
   </nav>
 
-  <!-- HERO (EDITORIAL TYPOGRAPHY COVER) -->
+  <!-- HERO -->
   <header id="top" class="min-h-[85vh] flex flex-col justify-between max-w-6xl mx-auto px-6 pt-10 pb-14 relative overflow-hidden">
-    
-    <!-- Baris Atas -->
     <div class="flex justify-between items-start text-sm md:text-base font-bold opacity-85 z-10">
       <div class="leading-tight text-left">
         <span class="block">Creative</span>
@@ -75,10 +76,7 @@
       </a>
     </div>
 
-    <!-- Bagian Tengah: Tulisan "portfolio" Raksasa + Nama Sambung -->
     <div class="relative flex flex-col items-center justify-center my-auto py-12 select-none">
-      
-      <!-- Hiasan kupu kupu (Kembali ke semula) -->
       <span class="sp text-pinky dark:text-white top-4 left-[12%] text-3xl md:text-5xl">⁕</span>
       <span class="sp text-white top-12 left-[18%] text-xl">˚ʚ♡ɞ˚</span>
       <span class="sp text-white -top-4 right-[15%] text-4xl md:text-6xl" style="animation-delay: 0.7s;">˚ʚ♡ɞ˚</span>
@@ -86,19 +84,16 @@
       <span class="sp text-white bottom-6 left-[28%] text-3xl md:text-5xl" style="animation-delay: 0.4s;">⁕</span>
       <span class="sp text-pinky dark:text-white bottom-10 right-[32%] text-2xl" style="animation-delay: 1.5s;">⁕</span>
 		
-      <!-- Teks Raksasa "portfolio" -->
-      <h1 class="font-sans font-extrabold tracking-tighter leading-none text-[21vw] lg:text-[210px] text-white dark:text-[#F2F3FF]/90 drop-shadow-[0_6px_0_rgba(30,34,74,0.15)]">
+    <h1 class="font-sans font-extrabold tracking-tighter leading-none text-[21vw] lg:text-[210px] text-white dark:text-[#F2F3FF]/90 drop-shadow-[0_6px_0_rgba(30,34,74,0.15)]">
         portfolio
       </h1>
 
-      <!-- Teks Nama Sambung Menimpa di Tengah -->
-      <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <span class="font-script text-5xl sm:text-7xl md:text-8xl text-navy dark:text-pinky -rotate-6 drop-shadow-[0_4px_12px_rgba(255,255,255,0.9)] dark:drop-shadow-[0_4px_12px_rgba(30,34,74,0.95)] px-4">
+      <div class="hero-name-wrap absolute inset-0 flex items-center justify-center pointer-events-none">
+        <span class="hero-name font-script text-4xl sm:text-7xl md:text-8xl text-navy dark:text-pinky -rotate-6 drop-shadow-[0_4px_12px_rgba(255,255,255,0.9)] dark:drop-shadow-[0_4px_12px_rgba(30,34,74,0.95)] px-4 text-center">
           Fatin Faatihah Nur'aini
         </span>
       </div>
 
-      <!-- Subjudul Singkat & Tombol CTA -->
       <p class="mt-6 text-sm md:text-base font-bold opacity-85 text-center max-w-md z-10">
         Software Engineering Technology (TRPL) · Politeknik IDN Jonggol
       </p>
@@ -108,7 +103,6 @@
       </div>
     </div>
 
-    <!-- Baris Bawah: Deretan Ikon Sosmed -->
     <div class="flex flex-wrap justify-center md:justify-between items-center gap-6 pt-6 border-t-2 border-navy/15 dark:border-white/15 text-xs md:text-sm font-bold z-10">
       <a href="https://www.linkedin.com/in/fatin-faatihah-nur-aini-825a39425/" target="_blank" rel="noopener" class="flex items-center gap-2.5 hover:opacity-75 transition">
         <span class="w-8 h-8 rounded-full bg-navy text-white dark:bg-pinky dark:text-navy flex items-center justify-center font-extrabold text-xs">in</span>
@@ -127,7 +121,6 @@
         <span>github.com/fatinfaatihah</span>
       </a>
     </div>
-
   </header>
 
   <!-- ABOUT & EDUCATION -->
@@ -159,18 +152,12 @@
   <section id="stack" class="py-16 overflow-hidden">
     <div class="max-w-6xl mx-auto px-6">
       <h2 class="title text-center md:text-left">Tech Stack &amp; Skills</h2>
-      
       <div class="relative flex items-center justify-center mt-10">
-        <!-- Tombol Prev di Kiri -->
         <button onclick="moveSkill(-1)" aria-label="Previous"
                 class="btn !p-0 w-12 h-12 !rounded-full flex items-center justify-center z-20 shrink-0 text-lg">
           ◀
         </button>
-
-        <!-- Wadah Kartu Carousel -->
         <div id="skills" class="flex items-center justify-center gap-4 md:gap-6 w-full max-w-4xl px-2 py-6"></div>
-
-        <!-- Tombol Next di Kanan -->
         <button onclick="moveSkill(1)" aria-label="Next"
                 class="btn !p-0 w-12 h-12 !rounded-full flex items-center justify-center z-20 shrink-0 text-lg">
           ▶
@@ -214,12 +201,9 @@
     </div>
   </section>
 
-  <footer class="text-center py-7 bg-navy text-white border-t-4 border-pinky text-sm">
+  <footer class="text-center py-7 bg-navy text-white border-t-4 border-pinky text-sm relative z-10">
     © <span id="year">2026</span> Fatin Faatihah Nur’aini · Politeknik IDN Jonggol
   </footer>
-
-  <!-- Tombol Dark Mode digeser ke atas sedikit agar tidak ketimpa toolbar stiker -->
-  <button id="themeBtn" aria-label="Toggle theme" class="btn fixed right-4 bottom-24 z-30 !p-0 w-12 h-12 !rounded-full">🌙</button>
 
   <!-- CREDENTIAL MODAL -->
   <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center p-5 bg-navy/60">
@@ -234,7 +218,7 @@
     </div>
   </div>
 
-  <!-- CV MODAL: PILIH LIHAT ATAU DOWNLOAD -->
+  <!-- CV MODAL -->
   <div id="cvModal" class="fixed inset-0 z-50 hidden items-center justify-center p-5 bg-navy/60">
     <div class="win max-w-md w-full">
       <div class="tb">
@@ -247,24 +231,20 @@
         <p class="text-xs opacity-80 mb-6">Hey, check out my CV here!</p>
         <div class="flex flex-col sm:flex-row gap-3 justify-center">
           <a href="https://drive.google.com/file/d/1I_G2SBj_l5fBfb_otxQEUYmQTfTZ1EDq/preview" target="_blank" rel="noopener" class="btn btn-sm !bg-sky2 flex-1 text-center">👀 Lihat CV</a>
-         
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Toolbar Pilihan Stiker dengan Fitur Custom Emoji -->
+  <!-- Toolbar Pilihan Stiker -->
   <div id="stickerToolbar" class="fixed bottom-4 right-4 z-40 bg-white dark:bg-[#363B78] border-4 border-navy p-2.5 rounded-2xl shadow-[6px_6px_0_#1E224A] flex items-center gap-1.5 select-none flex-wrap max-w-xs sm:max-w-none">
     <span class="text-xs font-extrabold mr-1 hidden sm:inline">Stiker:</span>
-    
-    <!-- 5 Pilihan Utama -->
     <button onclick="setSticker('⭐', event)" class="sticker-opt p-1.5 text-xl bg-lav/30 hover:scale-125 transition rounded-lg border-2 border-transparent hover:border-navy">⭐</button>
     <button onclick="setSticker('🎀', event)" class="sticker-opt p-1.5 text-xl bg-lav/30 hover:scale-125 transition rounded-lg border-2 border-transparent hover:border-navy">🎀</button>
     <button onclick="setSticker('💖', event)" class="sticker-opt p-1.5 text-xl bg-lav/30 hover:scale-125 transition rounded-lg border-2 border-transparent hover:border-navy">💖</button>
     <button onclick="setSticker('🌸', event)" class="sticker-opt p-1.5 text-xl bg-lav/30 hover:scale-125 transition rounded-lg border-2 border-transparent hover:border-navy">🌸</button>
     <button onclick="setSticker('🧸', event)" class="sticker-opt p-1.5 text-xl bg-lav/30 hover:scale-125 transition rounded-lg border-2 border-transparent hover:border-navy">🧸</button>
 
-    <!-- Kolom Custom Emoji (Bebas Ketik Apa Aja) -->
     <div class="flex items-center gap-1 ml-1 pl-2 border-l-2 border-navy/25 dark:border-white/25">
       <input type="text" id="customEmojiInput" maxlength="2" placeholder="UTY" title="Ketik emoji sendiri di sini"
              class="w-14 px-1.5 py-1 text-center text-xs font-bold bg-lav/20 dark:bg-[#2A2E63] border-2 border-navy rounded-lg focus:outline-none"
@@ -274,34 +254,57 @@
     <button onclick="undoSticker(event)" class="text-xs font-bold px-2 py-1.5 bg-pinky border-2 border-navy rounded-lg ml-1 hover:scale-105 transition" title="Hapus stiker terakhir">Undo ↩</button>
   </div>
 
-	<!-- MODAL MINI NOTES / GUESTBOOK -->
-<div id="noteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-5 bg-navy/60">
-  <div class="win max-w-md w-full">
-    <div class="tb">
-      <span>guest_notes.exe</span>
-      <button type="button" onclick="closeNoteModal(event)" aria-label="Close Notes" class="w-[26px] h-[26px] bg-white border-[3px] border-navy font-extrabold cursor-pointer hover:bg-pinky">×</button>
-    </div>
+  <!-- MODAL LEAVE A NOTE & SKETCH PAD (2 OPSI: PESAN ATAU CORET-CORET) -->
+  <div id="noteModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy/60">
+    <div class="win max-w-md w-full">
+      <div class="tb">
+        <span>guest_notes.exe</span>
+        <button type="button" onclick="closeNoteModal(event)" aria-label="Close Notes" class="w-[26px] h-[26px] bg-white border-[3px] border-navy font-extrabold cursor-pointer hover:bg-pinky">×</button>
+      </div>
 
-    <div class="p-6 text-left">
-      <h3 class="font-serif italic font-extrabold text-2xl text-center mb-1">Little Note ✏️</h3>
-      <p class="text-xs opacity-80 text-center mb-4">Tulis pesan singkat atau semangat buat Fatin!</p>
+      <div class="p-5 sm:p-6 text-left">
+        <h3 class="font-serif italic font-extrabold text-2xl text-center mb-3">Little Note &amp; Sketch</h3>
 
-      <form id="noteForm" onsubmit="addVisitorNote(event)" class="space-y-3 mb-5">
-        <input type="text" id="noteAuthor" maxlength="25" placeholder="Nama kamu (opsional)"
-               class="w-full px-3 py-2 text-xs font-bold bg-lav/20 dark:bg-[#2A2E63] border-2 border-navy rounded-xl focus:outline-none">
-        <textarea id="noteMessage" rows="2" maxlength="140" required placeholder="Tulis catatan singkat di sini..."
-                  class="w-full px-3 py-2 text-xs font-semibold bg-lav/20 dark:bg-[#2A2E63] border-2 border-navy rounded-xl focus:outline-none resize-none"></textarea>
-        <button type="submit" class="btn btn-sm w-full text-center">Kirim Catatan ✨</button>
-      </form>
+        <!-- 2 PILIHAN OPSI -->
+        <div class="grid grid-cols-2 gap-2 mb-4">
+          <button type="button" id="tabNoteBtn" onclick="switchNoteTab('note', event)"
+                  class="btn btn-sm !py-2 text-xs text-center">✉️ Tinggalkan Pesan</button>
+          <button type="button" id="tabSketchBtn" onclick="switchNoteTab('sketch', event)"
+                  class="btn btn-sm !bg-white text-navy !py-2 text-xs text-center">🎨 Coret-Coret</button>
+        </div>
 
-      <div class="border-t-2 border-dashed border-navy/25 dark:border-white/25 pt-3">
-        <p class="text-[11px] font-extrabold uppercase opacity-75 mb-2">Catatan Tersimpan:</p>
-        <div id="noteList" class="max-h-44 overflow-y-auto space-y-2 pr-1 text-xs"></div>
+        <!-- OPSI 1: TINGGALKAN PESAN -->
+        <div id="noteTabPanel">
+          <p class="text-xs opacity-80 text-center mb-3">Tulis pesan singkat atau semangat buat Fatin!</p>
+          <form id="noteForm" onsubmit="addVisitorNote(event)" class="space-y-3 mb-4">
+            <input type="text" id="noteAuthor" maxlength="25" placeholder="Nama kamu (opsional)"
+                   class="w-full px-3 py-2 text-xs font-bold bg-lav/20 dark:bg-[#2A2E63] border-2 border-navy rounded-xl focus:outline-none">
+            <textarea id="noteMessage" rows="2" maxlength="140" required placeholder="Tulis catatan singkat di sini..."
+                      class="w-full px-3 py-2 text-xs font-semibold bg-lav/20 dark:bg-[#2A2E63] border-2 border-navy rounded-xl focus:outline-none resize-none"></textarea>
+            <button type="submit" class="btn btn-sm w-full text-center">Kirim Catatan ✨</button>
+          </form>
+
+          <div class="border-t-2 border-dashed border-navy/25 dark:border-white/25 pt-3">
+            <p class="text-[11px] font-extrabold uppercase opacity-75 mb-2">Catatan Tersimpan:</p>
+            <div id="noteList" class="max-h-40 overflow-y-auto space-y-2 pr-1 text-xs"></div>
+          </div>
+        </div>
+
+        <!-- OPSI 2: CORET-CORET -->
+        <div id="sketchTabPanel" class="hidden">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-[11px] font-bold opacity-80">1 goresan = 1 warna</span>
+            <div class="flex gap-1.5">
+              <button type="button" id="sketchClearBtn" class="retro-sketch-btn">Hapus</button>
+              <button type="button" id="sketchSaveBtn" class="retro-sketch-btn">Simpan PNG</button>
+            </div>
+          </div>
+          <canvas id="retroSketchCanvas" class="retro-sketch-canvas-inline" aria-label="Kanvas coret-coretan"></canvas>
+        </div>
       </div>
     </div>
   </div>
-</div>
 
-  <script src="assets/js/script.js"></script>
+  <script src="assets/js/script.js?v=7"></script>
 </body>
 </html>

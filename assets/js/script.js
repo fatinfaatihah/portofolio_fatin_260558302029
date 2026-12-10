@@ -43,10 +43,6 @@ const certs = [
   { icon: '🤖', title: 'Sertifikat Introduction to Generative AI', issuer: 'IBM SkillsBuild', date: 'November 2026', skill: '', link: '', image: 'assets/img/sertifikat-05.png' },
 ];
 
-// ====== RENDER HELPER ======
-const winBar = (name) =>
-  `<div class="tb"><span>${name}</span><div class="bt"><i>–</i><i>□</i><i>×</i></div></div>`;
-
 // 1. RENDER SKILLS CAROUSEL
 let activeSkill = 0;
 let slideDirection = 'slide-right';
@@ -91,7 +87,7 @@ function moveSkill(step) {
 
 renderSkillsCarousel();
 
-// 2. RENDER PROJECTS (Scrapbook Layout dengan Penjepit Kertas & Hover Mandiri)
+// 2. RENDER PROJECTS
 const projectGrid = document.getElementById('projectGrid');
 if (projectGrid) {
   projectGrid.innerHTML = projects.map((p, i) => {
@@ -108,23 +104,18 @@ if (projectGrid) {
                       bg-white dark:bg-[#363B78] border-4 border-navy rounded-2xl p-5 pt-7
                       shadow-[8px_8px_0_#1E224A] dark:shadow-[8px_8px_0_#0F1230]
                       ${tiltClass} hover:rotate-0 hover:-translate-y-2 hover:shadow-[12px_12px_0_#1E224A]">
-
         <div class="binder-clip"></div>
-
         <div>
           <div class="h-40 flex items-center justify-center text-5xl bg-gradient-to-br from-sky2 to-pinky border-[3px] border-navy rounded-xl overflow-hidden mb-4 text-navy">
             ${p.image ? `<img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover">` : '🖼️'}
           </div>
-
           <div class="flex items-center justify-between gap-2 mb-1">
             <span class="font-serif italic font-black text-2xl text-navy dark:text-pinky">${num}</span>
             <div class="flex flex-wrap justify-end">${p.tags.map(t => `<span class="tag !mb-0 text-[10px] px-2 py-0.5">${t}</span>`).join('')}</div>
           </div>
-
           <h3 class="font-serif font-bold text-xl my-1.5 leading-snug">${p.title}</h3>
           <p class="text-xs sm:text-sm mb-5 opacity-90">${p.desc}</p>
         </div>
-
         <div class="flex flex-wrap gap-2 pt-2 border-t-2 border-dashed border-navy/25 dark:border-white/25">
           <a href="${p.demo}" target="_blank" rel="noopener" class="btn btn-sm flex-1 text-center py-1.5 text-xs">Live Demo</a>
           <a href="${p.code}" target="_blank" rel="noopener" class="btn btn-sm !bg-sky2 flex-1 text-center py-1.5 text-xs">Source Code</a>
@@ -134,7 +125,7 @@ if (projectGrid) {
   }).join('');
 }
 
-// 3. RENDER CERTIFICATES (Interactive Fan / Archive Deck)
+// 3. RENDER CERTIFICATES
 const certGrid = document.getElementById('certGrid');
 if (certGrid) {
   const fanAngles = ['-rotate-3 translate-y-3', '-rotate-1 translate-y-1', 'rotate-0 -translate-y-1', 'rotate-1 translate-y-1', 'rotate-3 translate-y-3'];
@@ -150,11 +141,9 @@ if (certGrid) {
                       shadow-[6px_6px_0_#1E224A] dark:shadow-[6px_6px_0_#0F1230]
                       ${angle} hover:!rotate-0 hover:!-translate-y-6 hover:scale-105 hover:z-30 hover:shadow-[12px_12px_0_#1E224A] cursor-pointer"
                data-cert="${i}">
-
         <div class="${tabBg} border-b-4 border-navy px-3 py-2 flex items-center justify-between text-navy font-extrabold text-xs">
           <span>CERT_0${i + 1}</span>
         </div>
-
         <div class="p-3.5 flex flex-col justify-between flex-grow gap-3">
           <div class="flex flex-col items-center gap-1.5 mt-1">
             <span class="text-4xl mb-1">${c.icon}</span>
@@ -162,7 +151,6 @@ if (certGrid) {
             <small class="opacity-80 text-[11px] font-semibold">${c.issuer}</small>
             <span class="px-2.5 py-0.5 bg-navy/10 dark:bg-white/10 rounded-full text-[10px] font-bold">${c.date}</span>
           </div>
-
           <button class="btn btn-sm w-full py-1.5 text-xs mt-2" data-cert="${i}">Open File</button>
         </div>
       </article>
@@ -205,7 +193,7 @@ const modalClose = document.getElementById('modalClose');
 if (modalClose) modalClose.addEventListener('click', closeModal);
 document.addEventListener('keydown', (e) => e.key === 'Escape' && closeModal());
 
-// ====== DARK MODE TOGGLE ======
+// ====== DARK MODE TOGGLE (SEJAJAR DI NAVBAR ATAS) ======
 const root = document.documentElement;
 const themeBtn = document.getElementById('themeBtn');
 const syncIcon = () => {
@@ -213,7 +201,8 @@ const syncIcon = () => {
 };
 
 if (themeBtn) {
-  themeBtn.addEventListener('click', () => {
+  themeBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
     root.classList.toggle('dark');
     localStorage.theme = root.classList.contains('dark') ? 'dark' : 'light';
     syncIcon();
@@ -224,10 +213,10 @@ syncIcon();
 const yearSpan = document.getElementById('year');
 if (yearSpan) yearSpan.textContent = new Date().getFullYear();
 
-// ====== FITUR INTERAKTIF STIKER BACKGROUND KURSOR ======
+// ====== FITUR INTERAKTIF STIKER (AUTO HILANG 10 DETIK) ======
 let activeStickerEmoji = '⭐';
 const STICKER_STORAGE_KEY = 'fatin_cursor_stickers';
-const STICKER_LIFETIME_MS = 10 * 1000; // 10 detik
+const STICKER_LIFETIME_MS = 10 * 1000;
 
 function setSticker(emoji, event) {
   if (event) event.stopPropagation();
@@ -274,8 +263,9 @@ document.addEventListener('click', (e) => {
     e.target.closest('input') ||
     e.target.closest('textarea') ||
     e.target.closest('#stickerToolbar') ||
-    e.target.closest('#retroSketchSection') ||
-    e.target.closest('#retroSketchLauncherWrap')
+    e.target.closest('#noteModal') ||
+    e.target.closest('#cvModal') ||
+    e.target.closest('#modal')
   ) {
     return;
   }
@@ -313,7 +303,6 @@ function setCustomEmoji(inputElement, event) {
   }
 }
 
-// Hapus otomatis stiker setelah 10 detik
 setInterval(() => {
   const now = Date.now();
   const beforeLen = userStickers.length;
@@ -334,7 +323,7 @@ setInterval(() => {
 
 drawStickers();
 
-// ====== POP-UP PILIHAN LIHAT / DOWNLOAD CV ======
+// ====== POP-UP PILIHAN LIHAT CV ======
 const cvModal = document.getElementById('cvModal');
 const closeCvModalBtn = document.getElementById('closeCvModal');
 
@@ -372,12 +361,34 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeCvModal();
 });
 
-// ====== FITUR LEAVE A NOTE / MINI GUESTBOOK ======
+// ====== FITUR LEAVE A NOTE & CORET-CORET (2 TAB) ======
 const noteModal = document.getElementById('noteModal');
 const noteList = document.getElementById('noteList');
 let visitorNotes = JSON.parse(localStorage.getItem('fatin_mini_notes')) || [
   { author: 'Visitor', message: 'Keren banget portofolionya, stikernya seru!' }
 ];
+
+function switchNoteTab(tab, event) {
+  if (event) event.stopPropagation();
+  const notePanel = document.getElementById('noteTabPanel');
+  const sketchPanel = document.getElementById('sketchTabPanel');
+  const tabNoteBtn = document.getElementById('tabNoteBtn');
+  const tabSketchBtn = document.getElementById('tabSketchBtn');
+  if (!notePanel || !sketchPanel) return;
+
+  const isSketch = tab === 'sketch';
+  notePanel.classList.toggle('hidden', isSketch);
+  sketchPanel.classList.toggle('hidden', !isSketch);
+
+  if (tabNoteBtn && tabSketchBtn) {
+    tabNoteBtn.classList.toggle('!bg-white', isSketch);
+    tabSketchBtn.classList.toggle('!bg-white', !isSketch);
+  }
+
+  if (isSketch && typeof window.fitSketchCanvas === 'function') {
+    requestAnimationFrame(() => window.fitSketchCanvas());
+  }
+}
 
 function renderVisitorNotes() {
   if (!noteList) return;
@@ -403,6 +414,7 @@ function toggleNoteModal(event) {
   if (!noteModal) return;
   noteModal.classList.remove('hidden');
   noteModal.classList.add('flex');
+  switchNoteTab('note');
   renderVisitorNotes();
 }
 
@@ -450,22 +462,18 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeNoteModal();
 });
 
-// ====== CURSOR & TOUCH TRAIL (LAPTOP MOUSE + HP / TOUCHSCREEN) ======
+// ====== CURSOR & SENTUHAN LAYAR (HP + LAPTOP TOUCHSCREEN + MOUSE) ======
 (function initRetroCursorTrail() {
-  const reducedMotion =
-    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reducedMotion) return;
-
   const icons = ['✦', '★', '✿', '⋆', '✨'];
   const colors = ['#FF8FB1', '#7CC6FE', '#B892FF', '#FFD166', '#6EE7B7'];
   let lastTrail = 0;
   let activeTrails = 0;
-  const MAX_TRAILS = 24;
+  const MAX_TRAILS = 28;
 
   function spawnTrail(clientX, clientY, isTouch) {
     if (typeof clientX !== 'number' || typeof clientY !== 'number') return;
     const now = performance.now();
-    const minGap = isTouch ? 65 : 52;
+    const minGap = isTouch ? 45 : 48;
     if (now - lastTrail < minGap || activeTrails >= MAX_TRAILS) return;
     lastTrail = now;
 
@@ -474,12 +482,12 @@ document.addEventListener('keydown', (e) => {
     el.className = 'cursor-trail';
     el.textContent = icons[Math.floor(Math.random() * icons.length)];
     el.style.color = colors[Math.floor(Math.random() * colors.length)];
-    el.style.fontSize = isTouch ? '17px' : '15px';
+    el.style.fontSize = isTouch ? '18px' : '15px';
 
     el.style.setProperty('--tx', `${clientX}px`);
     el.style.setProperty('--ty', `${clientY}px`);
-    el.style.setProperty('--tdx', `${Math.floor(Math.random() * 20 - 10)}px`);
-    el.style.setProperty('--tdy', `${Math.floor(Math.random() * -22 - 6)}px`);
+    el.style.setProperty('--tdx', `${Math.floor(Math.random() * 24 - 12)}px`);
+    el.style.setProperty('--tdy', `${Math.floor(Math.random() * -24 - 6)}px`);
     el.style.setProperty('--trot', `${Math.floor(Math.random() * 70 - 35)}deg`);
 
     document.body.appendChild(el);
@@ -502,6 +510,23 @@ document.addEventListener('keydown', (e) => {
   );
 
   document.addEventListener(
+    'pointerdown',
+    (e) => {
+      spawnTrail(e.clientX, e.clientY, e.pointerType === 'touch');
+    },
+    { passive: true }
+  );
+
+  document.addEventListener(
+    'touchstart',
+    (e) => {
+      const touch = e.touches && e.touches[0];
+      if (touch) spawnTrail(touch.clientX, touch.clientY, true);
+    },
+    { passive: true }
+  );
+
+  document.addEventListener(
     'touchmove',
     (e) => {
       const touch = e.touches && e.touches[0];
@@ -511,61 +536,15 @@ document.addEventListener('keydown', (e) => {
   );
 })();
 
-// ====== KOLOM CORET-CORETAN (1 GORESAN = 1 WARNA, GANTI WARNA SAAT MULAI NULIS LAGI) ======
+// ====== KOLOM CORET-CORETAN DI DALAM LEAVE A NOTE (1 GORESAN = 1 WARNA) ======
 (function initRetroSketchPad() {
-  document.getElementById('retroSketchSection')?.remove();
-  document.getElementById('retroSketchLauncherWrap')?.remove();
-
-  const strokeColors = ['#FF7AA2', '#6BB8FF', '#9B7BFF', '#F5B942', '#2E8B6E', '#FF9E64', '#4ECDC4'];
-  let colorIndex = 0;
-
-  const launcherWrap = document.createElement('div');
-  launcherWrap.id = 'retroSketchLauncherWrap';
-  launcherWrap.className = 'retro-sketch-launcher-wrap';
-  launcherWrap.innerHTML = `
-    <button type="button" id="toggleSketchBtn" class="retro-sketch-launcher" aria-expanded="false" aria-controls="retroSketchSection">
-      <span>✏️</span>
-      <span>Buka Kotak Coret-Coret</span>
-    </button>
-  `;
-
-  const section = document.createElement('section');
-  section.id = 'retroSketchSection';
-  section.className = 'retro-sketch-section';
-  section.hidden = true;
-  section.setAttribute('aria-label', 'Kolom coret-coretan pengunjung');
-
-  section.innerHTML = `
-    <div class="retro-sketch-wrap">
-      <div class="retro-win-box">
-        <div class="retro-win-bar">
-          <span class="retro-win-title">✏️ Guest_Sketch_Pad.exe</span>
-          <div class="retro-win-btns">
-            <button type="button" id="sketchMinimizeBtn" class="retro-win-ctrl" aria-label="Tutup kotak coret-coret">×</button>
-          </div>
-        </div>
-
-        <div class="retro-sketch-toolbar">
-          <div class="retro-sketch-actions">
-            <button type="button" id="sketchClearBtn" class="retro-sketch-btn">Hapus</button>
-            <button type="button" id="sketchSaveBtn" class="retro-sketch-btn">Simpan PNG</button>
-          </div>
-        </div>
-
-        <p class="retro-sketch-hint">Klik &amp; seret untuk mencoret satu warna; lepas lalu mulai lagi untuk warna berikutnya.</p>
-        <canvas id="retroSketchCanvas" class="retro-sketch-canvas" aria-label="Kanvas coret-coretan"></canvas>
-      </div>
-    </div>
-  `;
-
-  document.body.append(launcherWrap, section);
-
-  const toggleBtn = document.getElementById('toggleSketchBtn');
-  const closeBtn = document.getElementById('sketchMinimizeBtn');
   const canvas = document.getElementById('retroSketchCanvas');
   const clearBtn = document.getElementById('sketchClearBtn');
   const saveBtn = document.getElementById('sketchSaveBtn');
-  if (!canvas || !toggleBtn) return;
+  if (!canvas) return;
+
+  const strokeColors = ['#FF7AA2', '#6BB8FF', '#9B7BFF', '#F5B942', '#2E8B6E', '#FF9E64', '#4ECDC4'];
+  let colorIndex = 0;
 
   const ctx = canvas.getContext('2d');
   let drawing = false;
@@ -592,42 +571,14 @@ document.addEventListener('keydown', (e) => {
     }
   }
 
-  function setSketchOpen(open) {
-    section.hidden = !open;
-    toggleBtn.setAttribute('aria-expanded', String(open));
-    toggleBtn.innerHTML = open
-      ? '<span>✨</span><span>Tutup Coret-Coret</span>'
-      : '<span>✏️</span><span>Buka Kotak Coret-Coret</span>';
-
-    if (open) {
-      requestAnimationFrame(() => {
-        fitCanvas();
-      });
-    }
-  }
-
-  toggleBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    setSketchOpen(section.hidden);
-  });
-
-  closeBtn?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    setSketchOpen(false);
-  });
-
-  section.addEventListener('click', (e) => {
-    e.stopPropagation();
-  });
+  window.fitSketchCanvas = fitCanvas;
 
   if ('ResizeObserver' in window) {
     new ResizeObserver(() => {
-      if (!section.hidden) fitCanvas();
+      fitCanvas();
     }).observe(canvas);
   } else {
-    window.addEventListener('resize', () => {
-      if (!section.hidden) fitCanvas();
-    });
+    window.addEventListener('resize', fitCanvas);
   }
 
   function getPos(e) {
@@ -695,4 +646,43 @@ document.addEventListener('keydown', (e) => {
     link.href = exportCanvas.toDataURL('image/png');
     link.click();
   });
+})();
+// ====== BATASI CARD STIKER AGAR BERHENTI TEPAT DI ATAS FOOTER ======
+(function initStickerToolbarFooterStop() {
+  const toolbar = document.getElementById('stickerToolbar');
+  const footer = document.querySelector('footer');
+  if (!toolbar || !footer) return;
+
+  function getDefaultBottom() {
+    return window.innerWidth <= 640 ? 8 : 16;
+  }
+
+  function updateToolbarPosition() {
+    const baseBottom = getDefaultBottom();
+    const toolbarHeight = toolbar.offsetHeight || 56;
+    const footerRect = footer.getBoundingClientRect();
+    const viewportHeight = window.innerHeight;
+
+    // Jarak dari bawah layar ke tepi atas footer
+    const spaceAboveFooter = viewportHeight - footerRect.top;
+
+    // Jika bagian atas footer sudah masuk ke layar dan menyentuh batas bawah toolbar,
+    // dorong toolbar ke atas supaya berhenti tepat di atas footer (dengan jarak 8px)
+    if (spaceAboveFooter > 0) {
+      const minBottom = spaceAboveFooter + 8;
+      toolbar.style.bottom = `${Math.max(baseBottom, minBottom)}px`;
+    } else {
+      toolbar.style.bottom = `${baseBottom}px`;
+    }
+  }
+
+  window.addEventListener('scroll', updateToolbarPosition, { passive: true });
+  window.addEventListener('resize', updateToolbarPosition, { passive: true });
+
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(updateToolbarPosition).observe(toolbar);
+  }
+
+  requestAnimationFrame(updateToolbarPosition);
+  setTimeout(updateToolbarPosition, 200);
 })();

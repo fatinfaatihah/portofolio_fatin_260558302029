@@ -183,20 +183,6 @@ body {
   transform: scale(0.96);
 }
 
-@keyframes flyRightToLeft {
-  0%   { transform: translate(100vw, 0px) scale(0.8) rotate(-15deg); opacity: 0; }
-  20%  { opacity: 1; }
-  80%  { opacity: 1; }
-  100% { transform: translate(-100vw, -40px) scale(1) rotate(15deg); opacity: 0; }
-}
-
-.butterfly-fly {
-  position: absolute;
-  font-size: 1.5rem;
-  pointer-events: none;
-  animation: flyRightToLeft 8s linear infinite;
-}
-
 /* =========================================
 6. FLOATING STICKERS & CURSOR/TOUCH TRAIL
    ========================================= */
@@ -220,7 +206,7 @@ body {
   z-index: 9999;
   pointer-events: none;
   user-select: none;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1;
   text-shadow: 0 1px 4px rgba(30, 34, 74, 0.16);
   will-change: transform, opacity;
@@ -229,12 +215,12 @@ body {
 
 @keyframes retroTrailFloat {
   0% {
-    opacity: 0.75;
-    transform: translate(calc(var(--tx) - 50%), calc(var(--ty) - 50%)) scale(1.05) rotate(0deg);
+    opacity: 0.85;
+    transform: translate(calc(var(--tx) - 50%), calc(var(--ty) - 50%)) scale(1.1) rotate(0deg);
   }
   60% {
-    opacity: 0.58;
-    transform: translate(calc(var(--tx) - 50% + (var(--tdx) * 0.6)), calc(var(--ty) - 50% + (var(--tdy) * 0.6))) scale(0.92) rotate(calc(var(--trot) * 0.5));
+    opacity: 0.65;
+    transform: translate(calc(var(--tx) - 50% + (var(--tdx) * 0.6)), calc(var(--ty) - 50% + (var(--tdy) * 0.6))) scale(0.95) rotate(calc(var(--trot) * 0.5));
   }
   100% {
     opacity: 0;
@@ -242,113 +228,9 @@ body {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .cursor-trail { display: none !important; }
-}
-
 /* =========================================
-7. GUEST SKETCH PAD (POJOK KIRI BAWAH)
+7. SKETCH PAD DI DALAM LEAVE A NOTE MODAL
    ========================================= */
-.retro-sketch-launcher-wrap {
-  position: fixed;
-  left: 18px;
-  bottom: 18px;
-  z-index: 1200;
-  pointer-events: auto;
-}
-
-.retro-sketch-launcher {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  border-radius: 14px;
-  background: linear-gradient(180deg, #FFE4F0 0%, #FFF2C6 100%);
-  color: #24293E;
-  border: 2.5px solid #24293E;
-  box-shadow: 4px 4px 0px #24293E;
-  font-weight: 600;
-  font-size: 0.9rem;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.retro-sketch-launcher:hover {
-  transform: translate(-1px, -2px);
-  box-shadow: 5px 6px 0px #24293E;
-}
-
-.retro-sketch-launcher:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0px #24293E;
-}
-
-.retro-sketch-section {
-  position: fixed;
-  left: 18px;
-  bottom: 72px;
-  z-index: 1200;
-  width: min(440px, calc(100vw - 36px));
-  pointer-events: auto;
-}
-
-.retro-sketch-section[hidden] {
-  display: none !important;
-}
-
-.retro-win-box {
-  background: #FFFDF9;
-  color: #24293E;
-  border: 2.5px solid #24293E;
-  border-radius: 16px;
-  box-shadow: 6px 6px 0px #24293E;
-  overflow: hidden;
-  animation: sketchPopUp 0.22s ease-out;
-}
-
-@keyframes sketchPopUp {
-  from { opacity: 0; transform: translateY(12px) scale(0.96); }
-  to { opacity: 1; transform: none; }
-}
-
-.retro-win-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 9px 14px;
-  background: linear-gradient(90deg, #FFD6E7 0%, #FFEBC2 55%, #D5ECFF 100%);
-  border-bottom: 2px solid #24293E;
-  font-weight: 600;
-  font-size: 0.88rem;
-}
-
-.retro-win-ctrl {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  font-size: 0.9rem;
-  font-weight: 700;
-  background: #FFFDF9;
-  color: #24293E;
-  border: 1.5px solid #24293E;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.retro-sketch-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 10px 14px 4px;
-}
-
-.retro-sketch-actions { display: flex; gap: 6px; }
-
 .retro-sketch-btn {
   padding: 5px 11px;
   border-radius: 8px;
@@ -361,22 +243,12 @@ body {
   cursor: pointer;
 }
 
-.retro-sketch-hint {
-  padding: 2px 14px 8px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: #4A5170;
-}
-
-.retro-sketch-canvas {
-  position: relative;
-  z-index: 2;
+.retro-sketch-canvas-inline {
   display: block;
-  width: calc(100% - 28px);
+  width: 100%;
   height: 185px;
-  margin: 0 14px 14px;
-  border-radius: 10px;
-  border: 2px dashed #24293E;
+  border-radius: 12px;
+  border: 2px dashed #1E224A;
   background-color: #FFFDF9;
   background-image:
     linear-gradient(rgba(36, 41, 62, 0.06) 1px, transparent 1px),
@@ -402,58 +274,49 @@ h2, .section-title, #contact h2 {
   letter-spacing: 0.4px !important;
 }
 
-.nav-brand, .nav-brand *,
-.hero h1, .hero h1 *,
-.hero-name, .hero-name *,
-.keep-fatin-font, .keep-fatin-font * {
-  font-family: inherit !important;
+.hero-name {
+  font-family: 'Great Vibes', cursive !important;
 }
 
 /* =========================================
 9. RESPONSIVE MOBILE (HP & TOUCHSCREEN)
    ========================================= */
 @media (max-width: 640px) {
-  .hero h1,
-  .hero-name,
-  [class*="script-name"],
-  [class*="hero-title"] {
-    max-width: 100%;
-    word-break: break-word;
-    line-height: 1.15;
-    margin-bottom: 10px;
+  .hero-name-wrap {
+    align-items: center !important;
   }
 
-  .retro-sketch-launcher-wrap {
-    left: 10px !important;
-    bottom: 10px !important;
-  }
-
-  .retro-sketch-launcher {
-    padding: 6px 10px !important;
-    font-size: 0.72rem !important;
-    border-radius: 10px !important;
-    border-width: 2px !important;
-    box-shadow: 2px 2px 0px #24293E !important;
-  }
-
-  .retro-sketch-section {
-    left: 10px !important;
-    bottom: 48px !important;
-    width: calc(100vw - 20px) !important;
-  }
-
-  .retro-sketch-canvas {
-    height: 150px !important;
+  .hero-name {
+    font-size: 22px !important;
+    line-height: 1.1 !important;
+    white-space: nowrap !important;
+    transform: translateY(-34px) rotate(-6deg) !important;
   }
 
   #stickerToolbar {
-    right: 10px !important;
-    bottom: 10px !important;
-    left: auto !important;
-    max-width: calc(100vw - 144px) !important;
-    padding: 5px 7px !important;
+    left: 12px !important;
+    right: 12px !important;
+    max-width: calc(100vw - 24px) !important;
+    padding: 5px 8px !important;
     gap: 4px !important;
-    transform: scale(0.84);
-    transform-origin: bottom right;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap !important;
+    transform: none !important;
+  }
+
+  #stickerToolbar .sticker-opt {
+    padding: 4px !important;
+    font-size: 1rem !important;
+  }
+
+  #stickerToolbar #customEmojiInput {
+    width: 44px !important;
+    padding: 3px 4px !important;
+    font-size: 11px !important;
+  }
+
+  .retro-sketch-canvas-inline {
+    height: 155px;
   }
 }
