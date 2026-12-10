@@ -70,8 +70,8 @@ function renderSkillsCarousel() {
     return `
       <div ${!isCenter ? `onclick="moveSkill(${s.dir})"` : ''}
            class="skill-card text-center border-4 border-navy rounded-3xl transition-all duration-300 select-none ${isCenter ? slideDirection : ''}
-                  ${isCenter 
-                    ? 'w-72 sm:w-80 p-8 bg-white dark:bg-[#363B78] shadow-[8px_8px_0_#1E224A] scale-100 opacity-100 z-10 hover:-translate-y-2 hover:bg-pinky cursor-pointer' 
+                  ${isCenter
+                    ? 'w-72 sm:w-80 p-8 bg-white dark:bg-[#363B78] shadow-[8px_8px_0_#1E224A] scale-100 opacity-100 z-10 hover:-translate-y-2 hover:bg-pinky cursor-pointer'
                     : 'hidden sm:block w-48 p-5 bg-white/30 dark:bg-[#363B78]/30 shadow-[3px_3px_0_#1E224A]/30 scale-90 opacity-40 blur-[0.5px] overflow-hidden truncate hover:opacity-75 cursor-pointer'}">
         <span class="skill-icon inline-block ${isCenter ? 'text-5xl mb-3' : 'text-3xl mb-1'}">${s.item.icon}</span>
         <b class="block ${isCenter ? 'text-2xl' : 'text-base'}">${s.item.name}</b>
@@ -96,8 +96,8 @@ const projectGrid = document.getElementById('projectGrid');
 if (projectGrid) {
   projectGrid.innerHTML = projects.map((p, i) => {
     const tilts = [
-      '-rotate-2 md:translate-y-3', 
-      'rotate-1 md:-translate-y-4', 
+      '-rotate-2 md:translate-y-3',
+      'rotate-1 md:-translate-y-4',
       '-rotate-1 md:translate-y-1'
     ];
     const tiltClass = tilts[i % tilts.length];
@@ -109,16 +109,13 @@ if (projectGrid) {
                       shadow-[8px_8px_0_#1E224A] dark:shadow-[8px_8px_0_#0F1230]
                       ${tiltClass} hover:rotate-0 hover:-translate-y-2 hover:shadow-[12px_12px_0_#1E224A]">
 
-        <!-- Penjepit Kertas Pink di Atas -->
         <div class="binder-clip"></div>
 
         <div>
-          <!-- Bingkai Foto Preview Proyek -->
           <div class="h-40 flex items-center justify-center text-5xl bg-gradient-to-br from-sky2 to-pinky border-[3px] border-navy rounded-xl overflow-hidden mb-4 text-navy">
             ${p.image ? `<img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover">` : '🖼️'}
           </div>
 
-          <!-- Nomor Urut Besar + Tags -->
           <div class="flex items-center justify-between gap-2 mb-1">
             <span class="font-serif italic font-black text-2xl text-navy dark:text-pinky">${num}</span>
             <div class="flex flex-wrap justify-end">${p.tags.map(t => `<span class="tag !mb-0 text-[10px] px-2 py-0.5">${t}</span>`).join('')}</div>
@@ -128,7 +125,6 @@ if (projectGrid) {
           <p class="text-xs sm:text-sm mb-5 opacity-90">${p.desc}</p>
         </div>
 
-        <!-- Tombol Live Demo & Source Code -->
         <div class="flex flex-wrap gap-2 pt-2 border-t-2 border-dashed border-navy/25 dark:border-white/25">
           <a href="${p.demo}" target="_blank" rel="noopener" class="btn btn-sm flex-1 text-center py-1.5 text-xs">Live Demo</a>
           <a href="${p.code}" target="_blank" rel="noopener" class="btn btn-sm !bg-sky2 flex-1 text-center py-1.5 text-xs">Source Code</a>
@@ -154,7 +150,7 @@ if (certGrid) {
                       shadow-[6px_6px_0_#1E224A] dark:shadow-[6px_6px_0_#0F1230]
                       ${angle} hover:!rotate-0 hover:!-translate-y-6 hover:scale-105 hover:z-30 hover:shadow-[12px_12px_0_#1E224A] cursor-pointer"
                data-cert="${i}">
-        
+
         <div class="${tabBg} border-b-4 border-navy px-3 py-2 flex items-center justify-between text-navy font-extrabold text-xs">
           <span>CERT_0${i + 1}</span>
         </div>
@@ -183,8 +179,8 @@ const openModal = (i) => {
   document.getElementById('modalLink').href = c.image;
 
   document.getElementById('modalPreview').innerHTML = c.image
-    ? `<img src="${c.image}" alt="${c.title}" title="Klik untuk memperbesar" 
-            onclick="window.open('${c.image}', '_blank')" 
+    ? `<img src="${c.image}" alt="${c.title}" title="Klik untuk memperbesar"
+            onclick="window.open('${c.image}', '_blank')"
             class="w-full h-full object-contain cursor-zoom-in transition hover:scale-105">`
     : c.icon;
 
@@ -192,10 +188,10 @@ const openModal = (i) => {
   modal.classList.add('flex');
 };
 
-const closeModal = () => { 
+const closeModal = () => {
   if (modal) {
-    modal.classList.add('hidden'); 
-    modal.classList.remove('flex'); 
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
   }
 };
 
@@ -229,14 +225,15 @@ const yearSpan = document.getElementById('year');
 if (yearSpan) yearSpan.textContent = new Date().getFullYear();
 
 // ====== FITUR INTERAKTIF STIKER BACKGROUND KURSOR ======
-let activeStickerEmoji = '⭐'; // Stiker default yang aktif
+let activeStickerEmoji = '⭐';
+const STICKER_STORAGE_KEY = 'fatin_cursor_stickers';
+const STICKER_LIFETIME_MS = 10 * 1000; // 10 detik
 
 function setSticker(emoji, event) {
-  event.stopPropagation();
+  if (event) event.stopPropagation();
   activeStickerEmoji = emoji;
 }
 
-// Buat wadah khusus untuk menampung stiker di background secara otomatis
 let stickerLayer = document.getElementById('stickerLayer');
 if (!stickerLayer) {
   stickerLayer = document.createElement('div');
@@ -246,18 +243,23 @@ if (!stickerLayer) {
   stickerLayer.style.left = '0';
   stickerLayer.style.width = '100%';
   stickerLayer.style.height = '100%';
-  stickerLayer.style.pointerEvents = 'none'; // Supaya tidak menghalangi klik tombol/link portofolio
+  stickerLayer.style.pointerEvents = 'none';
   stickerLayer.style.zIndex = '10';
   document.body.style.position = 'relative';
   document.body.appendChild(stickerLayer);
 }
 
-// Ambil data stiker yang sudah tersimpan sebelumnya dari localStorage
-let userStickers = JSON.parse(localStorage.getItem('fatin_cursor_stickers')) || [];
+let userStickers = JSON.parse(localStorage.getItem(STICKER_STORAGE_KEY)) || [];
+
+function saveStickers() {
+  try {
+    localStorage.setItem(STICKER_STORAGE_KEY, JSON.stringify(userStickers));
+  } catch (_) {}
+}
 
 function drawStickers() {
   stickerLayer.innerHTML = userStickers.map((stk, idx) => `
-    <div class="absolute select-none text-2xl sm:text-3xl cursor-pointer hover:scale-125 transition"
+    <div class="placed-sticker absolute select-none text-2xl sm:text-3xl cursor-pointer hover:scale-125 transition"
          style="left: ${stk.x}px; top: ${stk.y}px; transform: translate(-50%, -50%) rotate(${stk.rot}deg); pointer-events: auto;"
          title="Klik untuk hapus stiker ini" onclick="removeOneSticker(${idx}, event)">
       ${stk.emoji}
@@ -265,49 +267,73 @@ function drawStickers() {
   `).join('');
 }
 
-// Tangkap klik di seluruh halaman untuk menempelkan stiker pas di posisi kursor
 document.addEventListener('click', (e) => {
-  // Abaikan jika yang diklik adalah tombol, link interaktif, atau toolbar stiker itu sendiri
-  if (e.target.closest('button') || e.target.closest('a') || e.target.closest('input') || e.target.closest('textarea') || e.target.closest('#stickerToolbar')) {
+  if (
+    e.target.closest('button') ||
+    e.target.closest('a') ||
+    e.target.closest('input') ||
+    e.target.closest('textarea') ||
+    e.target.closest('#stickerToolbar') ||
+    e.target.closest('#retroSketchSection') ||
+    e.target.closest('#retroSketchLauncherWrap')
+  ) {
     return;
   }
 
-  // Ambil koordinat posisi klik kursor pada halaman secara akurat
   const x = e.pageX;
   const y = e.pageY;
-  const rot = Math.floor(Math.random() * 50) - 25; // Acak kemiringan stiker supaya terlihat natural
+  const rot = Math.floor(Math.random() * 50) - 25;
 
-  userStickers.push({ emoji: activeStickerEmoji, x, y, rot });
-  localStorage.setItem('fatin_cursor_stickers', JSON.stringify(userStickers));
+  userStickers.push({ emoji: activeStickerEmoji, x, y, rot, createdAt: Date.now() });
+  saveStickers();
   drawStickers();
 });
 
 function removeOneSticker(index, event) {
-  event.stopPropagation();
+  if (event) event.stopPropagation();
   userStickers.splice(index, 1);
-  localStorage.setItem('fatin_cursor_stickers', JSON.stringify(userStickers));
+  saveStickers();
   drawStickers();
 }
 
 function undoSticker(event) {
-  event.stopPropagation();
+  if (event) event.stopPropagation();
   if (userStickers.length > 0) {
     userStickers.pop();
-    localStorage.setItem('fatin_cursor_stickers', JSON.stringify(userStickers));
+    saveStickers();
     drawStickers();
   }
 }
 
-// Tampilkan stiker saat halaman selesai dimuat
-drawStickers();
-// Fungsi untuk menangkap emoji custom yang diketik/dipilih pengunjung
 function setCustomEmoji(inputElement, event) {
-  event.stopPropagation();
+  if (event) event.stopPropagation();
   const val = inputElement.value.trim();
   if (val !== '') {
-    activeStickerEmoji = val; // Mengubah stiker aktif sesuai ketikan pengunjung
+    activeStickerEmoji = val;
   }
 }
+
+// Hapus otomatis stiker setelah 10 detik
+setInterval(() => {
+  const now = Date.now();
+  const beforeLen = userStickers.length;
+  userStickers = userStickers.filter((stk) => {
+    if (!stk) return false;
+    if (typeof stk.createdAt !== 'number') {
+      stk.createdAt = now;
+      return true;
+    }
+    return now - stk.createdAt < STICKER_LIFETIME_MS;
+  });
+
+  if (userStickers.length !== beforeLen) {
+    saveStickers();
+    drawStickers();
+  }
+}, 1000);
+
+drawStickers();
+
 // ====== POP-UP PILIHAN LIHAT / DOWNLOAD CV ======
 const cvModal = document.getElementById('cvModal');
 const closeCvModalBtn = document.getElementById('closeCvModal');
@@ -328,12 +354,11 @@ document.addEventListener('click', (e) => {
   const trigger = e.target.closest('[data-cv-trigger]');
   if (trigger) {
     e.preventDefault();
-    e.stopPropagation(); // biar tidak memicu tempel stiker juga
+    e.stopPropagation();
     openCvModal();
     return;
   }
 
-  // Tutup modal kalau klik area gelap di luar kotak
   if (e.target === cvModal) {
     closeCvModal();
   }
@@ -425,14 +450,11 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeNoteModal();
 });
 
-// ====== CURSOR TRAIL SAAT KURSOR JALAN ======
+// ====== CURSOR & TOUCH TRAIL (LAPTOP MOUSE + HP / TOUCHSCREEN) ======
 (function initRetroCursorTrail() {
-  const canTrail =
-    window.matchMedia &&
-    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
-    !(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-
-  if (!canTrail) return;
+  const reducedMotion =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reducedMotion) return;
 
   const icons = ['✦', '★', '✿', '⋆', '✨'];
   const colors = ['#FF8FB1', '#7CC6FE', '#B892FF', '#FFD166', '#6EE7B7'];
@@ -440,138 +462,53 @@ document.addEventListener('keydown', (e) => {
   let activeTrails = 0;
   const MAX_TRAILS = 24;
 
+  function spawnTrail(clientX, clientY, isTouch) {
+    if (typeof clientX !== 'number' || typeof clientY !== 'number') return;
+    const now = performance.now();
+    const minGap = isTouch ? 65 : 52;
+    if (now - lastTrail < minGap || activeTrails >= MAX_TRAILS) return;
+    lastTrail = now;
+
+    activeTrails++;
+    const el = document.createElement('span');
+    el.className = 'cursor-trail';
+    el.textContent = icons[Math.floor(Math.random() * icons.length)];
+    el.style.color = colors[Math.floor(Math.random() * colors.length)];
+    el.style.fontSize = isTouch ? '17px' : '15px';
+
+    el.style.setProperty('--tx', `${clientX}px`);
+    el.style.setProperty('--ty', `${clientY}px`);
+    el.style.setProperty('--tdx', `${Math.floor(Math.random() * 20 - 10)}px`);
+    el.style.setProperty('--tdy', `${Math.floor(Math.random() * -22 - 6)}px`);
+    el.style.setProperty('--trot', `${Math.floor(Math.random() * 70 - 35)}deg`);
+
+    document.body.appendChild(el);
+    el.addEventListener(
+      'animationend',
+      () => {
+        el.remove();
+        activeTrails = Math.max(0, activeTrails - 1);
+      },
+      { once: true }
+    );
+  }
+
   document.addEventListener(
-    'mousemove',
+    'pointermove',
     (e) => {
-      const now = performance.now();
-      if (now - lastTrail < 52 || activeTrails >= MAX_TRAILS) return;
-      lastTrail = now;
-
-      activeTrails++;
-      const el = document.createElement('span');
-      el.className = 'cursor-trail';
-      el.textContent = icons[Math.floor(Math.random() * icons.length)];
-      el.style.color = colors[Math.floor(Math.random() * colors.length)];
-
-      el.style.setProperty('--tx', `${e.clientX}px`);
-      el.style.setProperty('--ty', `${e.clientY}px`);
-      el.style.setProperty('--tdx', `${Math.floor(Math.random() * 20 - 10)}px`);
-      el.style.setProperty('--tdy', `${Math.floor(Math.random() * -20 - 6)}px`);
-      el.style.setProperty('--trot', `${Math.floor(Math.random() * 70 - 35)}deg`);
-
-      document.body.appendChild(el);
-      el.addEventListener(
-        'animationend',
-        () => {
-          el.remove();
-          activeTrails = Math.max(0, activeTrails - 1);
-        },
-        { once: true }
-      );
+      spawnTrail(e.clientX, e.clientY, e.pointerType === 'touch');
     },
     { passive: true }
   );
-})();
 
-
-// ====== STIKER YANG DITEMPEL OTOMATIS HILANG SETELAH 15 detik ======
-(function autoExpirePlacedStickers() {
-  const STICKER_LIFETIME_MS = 1 * 15 * 1000; // 15 detik
-  const FADE_DURATION_MS = 800;
-
-  function scheduleRemoval(node) {
-    if (!(node instanceof HTMLElement)) return;
-    if (node.dataset.autoExpireScheduled === '1') return;
-
-    if (node.classList.contains('cursor-trail') || node.classList.contains('pop-sticker')) return;
-
-    const looksLikeSticker =
-      node.classList.contains('placed-sticker') ||
-      node.classList.contains('sticker-item') ||
-      node.dataset.sticker !== undefined ||
-      (node.tagName === 'SPAN' &&
-        node.textContent &&
-        ['🐻', '⭐', '🌸', '💖', '✨', '🌷'].some((emoji) => node.textContent.includes(emoji)));
-
-    if (!looksLikeSticker) return;
-    node.dataset.autoExpireScheduled = '1';
-
-    setTimeout(() => {
-      if (!node.isConnected) return;
-      node.style.transition = `opacity ${FADE_DURATION_MS}ms ease, transform ${FADE_DURATION_MS}ms ease`;
-      node.style.opacity = '0';
-      node.style.transform = `${node.style.transform || ''} scale(0.7)`.trim();
-
-      setTimeout(() => {
-        node.remove();
-      }, FADE_DURATION_MS);
-    }, STICKER_LIFETIME_MS);
-  }
-
-  document.querySelectorAll('span, div, img').forEach(scheduleRemoval);
-
-  const observer = new MutationObserver((mutations) => {
-    for (const m of mutations) {
-      for (const added of m.addedNodes) {
-        if (added instanceof HTMLElement) {
-          scheduleRemoval(added);
-          added.querySelectorAll?.('span, div, img').forEach(scheduleRemoval);
-        }
-      }
-    }
-  });
-
-  observer.observe(document.body, { childList: true, subtree: true });
-})();
-
-// ====== STIKER YANG DITEMPEL OTOMATIS HILANG SETELAH 20 DETIK ======
-(function autoExpirePlacedStickers() {
-  const STICKER_LIFETIME_MS = 20 * 1000; // 20 detik
-  const FADE_DURATION_MS = 700;
-
-  function scheduleRemoval(node) {
-    if (!(node instanceof HTMLElement)) return;
-    if (node.dataset.autoExpireScheduled === '1') return;
-
-    if (node.classList.contains('cursor-trail') || node.classList.contains('pop-sticker')) return;
-
-    const looksLikeSticker =
-      node.classList.contains('placed-sticker') ||
-      node.classList.contains('sticker-item') ||
-      node.dataset.sticker !== undefined ||
-      (node.tagName === 'SPAN' &&
-        node.textContent &&
-        ['🐻', '⭐', '🌸', '💖', '✨', '🌷'].some((emoji) => node.textContent.includes(emoji)));
-
-    if (!looksLikeSticker) return;
-    node.dataset.autoExpireScheduled = '1';
-
-    setTimeout(() => {
-      if (!node.isConnected) return;
-      node.style.transition = `opacity ${FADE_DURATION_MS}ms ease, transform ${FADE_DURATION_MS}ms ease`;
-      node.style.opacity = '0';
-      node.style.transform = `${node.style.transform || ''} scale(0.7)`.trim();
-
-      setTimeout(() => {
-        node.remove();
-      }, FADE_DURATION_MS);
-    }, STICKER_LIFETIME_MS);
-  }
-
-  document.querySelectorAll('span, div, img').forEach(scheduleRemoval);
-
-  const observer = new MutationObserver((mutations) => {
-    for (const m of mutations) {
-      for (const added of m.addedNodes) {
-        if (added instanceof HTMLElement) {
-          scheduleRemoval(added);
-          added.querySelectorAll?.('span, div, img').forEach(scheduleRemoval);
-        }
-      }
-    }
-  });
-
-  observer.observe(document.body, { childList: true, subtree: true });
+  document.addEventListener(
+    'touchmove',
+    (e) => {
+      const touch = e.touches && e.touches[0];
+      if (touch) spawnTrail(touch.clientX, touch.clientY, true);
+    },
+    { passive: true }
+  );
 })();
 
 // ====== KOLOM CORET-CORETAN (1 GORESAN = 1 WARNA, GANTI WARNA SAAT MULAI NULIS LAGI) ======
@@ -582,7 +519,6 @@ document.addEventListener('keydown', (e) => {
   const strokeColors = ['#FF7AA2', '#6BB8FF', '#9B7BFF', '#F5B942', '#2E8B6E', '#FF9E64', '#4ECDC4'];
   let colorIndex = 0;
 
-  // 1. Tombol pemicu di pojok kiri
   const launcherWrap = document.createElement('div');
   launcherWrap.id = 'retroSketchLauncherWrap';
   launcherWrap.className = 'retro-sketch-launcher-wrap';
@@ -593,7 +529,6 @@ document.addEventListener('keydown', (e) => {
     </button>
   `;
 
-  // 2. Kotak coret-coret (tersembunyi sampai tombol diklik)
   const section = document.createElement('section');
   section.id = 'retroSketchSection';
   section.className = 'retro-sketch-section';
@@ -623,17 +558,7 @@ document.addEventListener('keydown', (e) => {
     </div>
   `;
 
-  const contactSection = document.getElementById('contact');
-  const footer = document.querySelector('footer');
-  if (contactSection && contactSection.parentNode) {
-    contactSection.parentNode.insertBefore(launcherWrap, contactSection.nextSibling);
-    launcherWrap.parentNode.insertBefore(section, launcherWrap.nextSibling);
-  } else if (footer && footer.parentNode) {
-    footer.parentNode.insertBefore(launcherWrap, footer);
-    footer.parentNode.insertBefore(section, footer);
-  } else {
-    document.body.append(launcherWrap, section);
-  }
+  document.body.append(launcherWrap, section);
 
   const toggleBtn = document.getElementById('toggleSketchBtn');
   const closeBtn = document.getElementById('sketchMinimizeBtn');
@@ -681,12 +606,18 @@ document.addEventListener('keydown', (e) => {
     }
   }
 
-  toggleBtn.addEventListener('click', () => {
+  toggleBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
     setSketchOpen(section.hidden);
   });
 
-  closeBtn?.addEventListener('click', () => {
+  closeBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
     setSketchOpen(false);
+  });
+
+  section.addEventListener('click', (e) => {
+    e.stopPropagation();
   });
 
   if ('ResizeObserver' in window) {
@@ -707,8 +638,8 @@ document.addEventListener('keydown', (e) => {
     };
   }
 
-  // Ambil 1 warna saat mulai menekan/menulis, lalu pertahankan selama masih digores
   canvas.addEventListener('pointerdown', (e) => {
+    e.stopPropagation();
     drawing = true;
     const p = getPos(e);
     ctx.strokeStyle = strokeColors[colorIndex % strokeColors.length];
@@ -716,18 +647,21 @@ document.addEventListener('keydown', (e) => {
     ctx.moveTo(p.x, p.y);
     ctx.lineTo(p.x + 0.1, p.y + 0.1);
     ctx.stroke();
-    canvas.setPointerCapture(e.pointerId);
+    try {
+      canvas.setPointerCapture(e.pointerId);
+    } catch (_) {}
   });
 
   canvas.addEventListener('pointermove', (e) => {
     if (!drawing) return;
+    e.stopPropagation();
     const p = getPos(e);
     ctx.lineTo(p.x, p.y);
     ctx.stroke();
   });
 
-  // Saat selesai / lepas goresan, geser indeks warna untuk coretan berikutnya
-  function stopDrawing() {
+  function stopDrawing(e) {
+    if (e) e.stopPropagation();
     if (!drawing) return;
     drawing = false;
     ctx.closePath();
@@ -737,12 +671,14 @@ document.addEventListener('keydown', (e) => {
   canvas.addEventListener('pointerup', stopDrawing);
   canvas.addEventListener('pointercancel', stopDrawing);
 
-  clearBtn?.addEventListener('click', () => {
+  clearBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
     const rect = canvas.getBoundingClientRect();
     ctx.clearRect(0, 0, rect.width, rect.height);
   });
 
-  saveBtn?.addEventListener('click', () => {
+  saveBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
     const rect = canvas.getBoundingClientRect();
     const exportCanvas = document.createElement('canvas');
     exportCanvas.width = canvas.width;
@@ -759,130 +695,4 @@ document.addEventListener('keydown', (e) => {
     link.href = exportCanvas.toDataURL('image/png');
     link.click();
   });
-})();
-// ====== SAMAKAN FONT SEMUA JUDUL DENGAN TULISAN "FATIN" ======
-(function syncTitleFontWithFatin() {
-  function applyFatinScriptToTitles() {
-    // Cari elemen di hero yang berisi teks "Fatin" (bukan navbar & bukan tombol sosmed)
-    const heroCandidates = document.querySelectorAll('header span, header p, header h1, header div, .hero span, .hero p, .hero h1, .hero div');
-    let fatinFont = '';
-
-    for (const el of heroCandidates) {
-      if (el.closest('nav') || el.closest('a') || el.closest('button')) continue;
-      const text = (el.textContent || '').trim();
-      if (text.includes('Fatin') && el.children.length === 0) {
-        const computed = window.getComputedStyle(el).fontFamily;
-        if (computed) {
-          fatinFont = computed;
-          break;
-        }
-      }
-    }
-
-    const targetFont = fatinFont || "'Great Vibes', cursive";
-
-    // Terapkan ke semua judul section & judul besar di Contact
-    const titles = document.querySelectorAll('h2, .section-title, #contact h2, #contact h3');
-    titles.forEach((title) => {
-      title.style.fontFamily = targetFont;
-      title.style.fontStyle = 'normal';
-      title.style.fontWeight = '400';
-      title.style.letterSpacing = '0.5px';
-      title.style.lineHeight = '1.25';
-    });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', applyFatinScriptToTitles);
-  } else {
-    applyFatinScriptToTitles();
-  }
-  window.addEventListener('load', applyFatinScriptToTitles);
-})();
-
-// ====== JAGA KANVAS CORET-CORET BERSIH DARI STIKER ======
-(function keepSketchCanvasClean() {
-  const sketchSection = document.getElementById("retroSketchSection");
-  const canvas = document.getElementById("retroSketchCanvas");
-  if (!sketchSection || !canvas) return;
-
-  // Cegah event di dalam kanvas memicu listener stiker di luar kanvas
-  ["pointerdown", "pointermove", "pointerup", "click", "mousedown", "mouseup"].forEach((evtName) => {
-    canvas.addEventListener(
-      evtName,
-      (e) => {
-        e.stopPropagation();
-      },
-      false
-    );
-  });
-
-  // Hapus stiker jika ada yang sempat masuk ke dalam kotak coret-coret
-  const cleanObserver = new MutationObserver((mutations) => {
-    for (const m of mutations) {
-      for (const node of m.addedNodes) {
-        if (!(node instanceof HTMLElement)) continue;
-        const isStickerNode =
-          node.classList.contains("placed-sticker") ||
-          node.classList.contains("sticker-item") ||
-          node.classList.contains("pop-sticker") ||
-          node.dataset.sticker !== undefined;
-
-        if (isStickerNode && sketchSection.contains(node)) {
-          node.remove();
-        }
-      }
-    }
-  });
-
-  cleanObserver.observe(sketchSection, { childList: true, subtree: true });
-})();
-// ====== STIKER HILANG OTOMATIS SETELAH 10 DETIK (SUPER AMAN) ======
-(function initStickerAutoExpire10s() {
-  const LIFETIME_MS = 10 * 1000;
-  const STORAGE_KEY = 'fatin_cursor_stickers';
-
-  document.addEventListener('click', () => {
-    setTimeout(() => {
-      try {
-        if (typeof userStickers === 'undefined' || !Array.isArray(userStickers)) return;
-        const now = Date.now();
-        let changed = false;
-
-        for (let i = 0; i < userStickers.length; i++) {
-          if (userStickers[i] && typeof userStickers[i].createdAt !== 'number') {
-            userStickers[i].createdAt = now;
-            changed = true;
-          }
-        }
-
-        if (changed) {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(userStickers));
-        }
-      } catch (_) {}
-    }, 0);
-  });
-
-  setInterval(() => {
-    try {
-      if (typeof userStickers === 'undefined' || typeof drawStickers !== 'function') return;
-      const now = Date.now();
-      const beforeLen = userStickers.length;
-
-      for (let i = userStickers.length - 1; i >= 0; i--) {
-        const item = userStickers[i];
-        if (!item) continue;
-        if (typeof item.createdAt !== 'number') {
-          item.createdAt = now;
-        } else if (now - item.createdAt >= LIFETIME_MS) {
-          userStickers.splice(i, 1);
-        }
-      }
-
-      if (userStickers.length !== beforeLen) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(userStickers));
-        drawStickers();
-      }
-    } catch (_) {}
-  }, 1000);
 })();
