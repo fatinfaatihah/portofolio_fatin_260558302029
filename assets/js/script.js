@@ -149,7 +149,7 @@ if (certGrid) {
     const tabBg = tabColors[i % tabColors.length];
 
     return `
-      <article class="cert-deck-card relative w-full sm:w-[210px] lg:w-[205px] shrink-0 text-center flex flex-col justify-between
+      <article class="cert-deck-card relative w-full text-center flex flex-col justify-between
                       bg-white dark:bg-[#363B78] border-4 border-navy rounded-2xl overflow-hidden
                       shadow-[6px_6px_0_#1E224A] dark:shadow-[6px_6px_0_#0F1230]
                       ${angle} hover:!rotate-0 hover:!-translate-y-6 hover:scale-105 hover:z-30 hover:shadow-[12px_12px_0_#1E224A] cursor-pointer"
@@ -159,10 +159,10 @@ if (certGrid) {
           <span>CERT_0${i + 1}</span>
         </div>
 
-        <div class="p-4 flex flex-col justify-between flex-grow gap-3">
+        <div class="p-3.5 flex flex-col justify-between flex-grow gap-3">
           <div class="flex flex-col items-center gap-1.5 mt-1">
             <span class="text-4xl mb-1">${c.icon}</span>
-            <h3 class="font-serif font-bold text-base leading-snug line-clamp-2">${c.title}</h3>
+            <h3 class="font-serif font-bold text-sm xl:text-base leading-snug line-clamp-2">${c.title}</h3>
             <small class="opacity-80 text-[11px] font-semibold">${c.issuer}</small>
             <span class="px-2.5 py-0.5 bg-navy/10 dark:bg-white/10 rounded-full text-[10px] font-bold">${c.date}</span>
           </div>
@@ -424,3 +424,465 @@ if (noteModal) {
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeNoteModal();
 });
+
+// ====== CURSOR TRAIL SAAT KURSOR JALAN ======
+(function initRetroCursorTrail() {
+  const canTrail =
+    window.matchMedia &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  if (!canTrail) return;
+
+  const icons = ['✦', '★', '✿', '⋆', '✨'];
+  const colors = ['#FF8FB1', '#7CC6FE', '#B892FF', '#FFD166', '#6EE7B7'];
+  let lastTrail = 0;
+  let activeTrails = 0;
+  const MAX_TRAILS = 24;
+
+  document.addEventListener(
+    'mousemove',
+    (e) => {
+      const now = performance.now();
+      if (now - lastTrail < 52 || activeTrails >= MAX_TRAILS) return;
+      lastTrail = now;
+
+      activeTrails++;
+      const el = document.createElement('span');
+      el.className = 'cursor-trail';
+      el.textContent = icons[Math.floor(Math.random() * icons.length)];
+      el.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+      el.style.setProperty('--tx', `${e.clientX}px`);
+      el.style.setProperty('--ty', `${e.clientY}px`);
+      el.style.setProperty('--tdx', `${Math.floor(Math.random() * 20 - 10)}px`);
+      el.style.setProperty('--tdy', `${Math.floor(Math.random() * -20 - 6)}px`);
+      el.style.setProperty('--trot', `${Math.floor(Math.random() * 70 - 35)}deg`);
+
+      document.body.appendChild(el);
+      el.addEventListener(
+        'animationend',
+        () => {
+          el.remove();
+          activeTrails = Math.max(0, activeTrails - 1);
+        },
+        { once: true }
+      );
+    },
+    { passive: true }
+  );
+})();
+
+
+// ====== STIKER YANG DITEMPEL OTOMATIS HILANG SETELAH 15 detik ======
+(function autoExpirePlacedStickers() {
+  const STICKER_LIFETIME_MS = 1 * 15 * 1000; // 15 detik
+  const FADE_DURATION_MS = 800;
+
+  function scheduleRemoval(node) {
+    if (!(node instanceof HTMLElement)) return;
+    if (node.dataset.autoExpireScheduled === '1') return;
+
+    if (node.classList.contains('cursor-trail') || node.classList.contains('pop-sticker')) return;
+
+    const looksLikeSticker =
+      node.classList.contains('placed-sticker') ||
+      node.classList.contains('sticker-item') ||
+      node.dataset.sticker !== undefined ||
+      (node.tagName === 'SPAN' &&
+        node.textContent &&
+        ['🐻', '⭐', '🌸', '💖', '✨', '🌷'].some((emoji) => node.textContent.includes(emoji)));
+
+    if (!looksLikeSticker) return;
+    node.dataset.autoExpireScheduled = '1';
+
+    setTimeout(() => {
+      if (!node.isConnected) return;
+      node.style.transition = `opacity ${FADE_DURATION_MS}ms ease, transform ${FADE_DURATION_MS}ms ease`;
+      node.style.opacity = '0';
+      node.style.transform = `${node.style.transform || ''} scale(0.7)`.trim();
+
+      setTimeout(() => {
+        node.remove();
+      }, FADE_DURATION_MS);
+    }, STICKER_LIFETIME_MS);
+  }
+
+  document.querySelectorAll('span, div, img').forEach(scheduleRemoval);
+
+  const observer = new MutationObserver((mutations) => {
+    for (const m of mutations) {
+      for (const added of m.addedNodes) {
+        if (added instanceof HTMLElement) {
+          scheduleRemoval(added);
+          added.querySelectorAll?.('span, div, img').forEach(scheduleRemoval);
+        }
+      }
+    }
+  });
+
+  observer.observe(document.body, { childList: true, subtree: true });
+})();
+
+// ====== STIKER YANG DITEMPEL OTOMATIS HILANG SETELAH 20 DETIK ======
+(function autoExpirePlacedStickers() {
+  const STICKER_LIFETIME_MS = 20 * 1000; // 20 detik
+  const FADE_DURATION_MS = 700;
+
+  function scheduleRemoval(node) {
+    if (!(node instanceof HTMLElement)) return;
+    if (node.dataset.autoExpireScheduled === '1') return;
+
+    if (node.classList.contains('cursor-trail') || node.classList.contains('pop-sticker')) return;
+
+    const looksLikeSticker =
+      node.classList.contains('placed-sticker') ||
+      node.classList.contains('sticker-item') ||
+      node.dataset.sticker !== undefined ||
+      (node.tagName === 'SPAN' &&
+        node.textContent &&
+        ['🐻', '⭐', '🌸', '💖', '✨', '🌷'].some((emoji) => node.textContent.includes(emoji)));
+
+    if (!looksLikeSticker) return;
+    node.dataset.autoExpireScheduled = '1';
+
+    setTimeout(() => {
+      if (!node.isConnected) return;
+      node.style.transition = `opacity ${FADE_DURATION_MS}ms ease, transform ${FADE_DURATION_MS}ms ease`;
+      node.style.opacity = '0';
+      node.style.transform = `${node.style.transform || ''} scale(0.7)`.trim();
+
+      setTimeout(() => {
+        node.remove();
+      }, FADE_DURATION_MS);
+    }, STICKER_LIFETIME_MS);
+  }
+
+  document.querySelectorAll('span, div, img').forEach(scheduleRemoval);
+
+  const observer = new MutationObserver((mutations) => {
+    for (const m of mutations) {
+      for (const added of m.addedNodes) {
+        if (added instanceof HTMLElement) {
+          scheduleRemoval(added);
+          added.querySelectorAll?.('span, div, img').forEach(scheduleRemoval);
+        }
+      }
+    }
+  });
+
+  observer.observe(document.body, { childList: true, subtree: true });
+})();
+
+// ====== KOLOM CORET-CORETAN (1 GORESAN = 1 WARNA, GANTI WARNA SAAT MULAI NULIS LAGI) ======
+(function initRetroSketchPad() {
+  document.getElementById('retroSketchSection')?.remove();
+  document.getElementById('retroSketchLauncherWrap')?.remove();
+
+  const strokeColors = ['#FF7AA2', '#6BB8FF', '#9B7BFF', '#F5B942', '#2E8B6E', '#FF9E64', '#4ECDC4'];
+  let colorIndex = 0;
+
+  // 1. Tombol pemicu di pojok kiri
+  const launcherWrap = document.createElement('div');
+  launcherWrap.id = 'retroSketchLauncherWrap';
+  launcherWrap.className = 'retro-sketch-launcher-wrap';
+  launcherWrap.innerHTML = `
+    <button type="button" id="toggleSketchBtn" class="retro-sketch-launcher" aria-expanded="false" aria-controls="retroSketchSection">
+      <span>✏️</span>
+      <span>Buka Kotak Coret-Coret</span>
+    </button>
+  `;
+
+  // 2. Kotak coret-coret (tersembunyi sampai tombol diklik)
+  const section = document.createElement('section');
+  section.id = 'retroSketchSection';
+  section.className = 'retro-sketch-section';
+  section.hidden = true;
+  section.setAttribute('aria-label', 'Kolom coret-coretan pengunjung');
+
+  section.innerHTML = `
+    <div class="retro-sketch-wrap">
+      <div class="retro-win-box">
+        <div class="retro-win-bar">
+          <span class="retro-win-title">✏️ Guest_Sketch_Pad.exe</span>
+          <div class="retro-win-btns">
+            <button type="button" id="sketchMinimizeBtn" class="retro-win-ctrl" aria-label="Tutup kotak coret-coret">×</button>
+          </div>
+        </div>
+
+        <div class="retro-sketch-toolbar">
+          <div class="retro-sketch-actions">
+            <button type="button" id="sketchClearBtn" class="retro-sketch-btn">Hapus</button>
+            <button type="button" id="sketchSaveBtn" class="retro-sketch-btn">Simpan PNG</button>
+          </div>
+        </div>
+
+        <p class="retro-sketch-hint">Klik &amp; seret untuk mencoret satu warna; lepas lalu mulai lagi untuk warna berikutnya.</p>
+        <canvas id="retroSketchCanvas" class="retro-sketch-canvas" aria-label="Kanvas coret-coretan"></canvas>
+      </div>
+    </div>
+  `;
+
+  const contactSection = document.getElementById('contact');
+  const footer = document.querySelector('footer');
+  if (contactSection && contactSection.parentNode) {
+    contactSection.parentNode.insertBefore(launcherWrap, contactSection.nextSibling);
+    launcherWrap.parentNode.insertBefore(section, launcherWrap.nextSibling);
+  } else if (footer && footer.parentNode) {
+    footer.parentNode.insertBefore(launcherWrap, footer);
+    footer.parentNode.insertBefore(section, footer);
+  } else {
+    document.body.append(launcherWrap, section);
+  }
+
+  const toggleBtn = document.getElementById('toggleSketchBtn');
+  const closeBtn = document.getElementById('sketchMinimizeBtn');
+  const canvas = document.getElementById('retroSketchCanvas');
+  const clearBtn = document.getElementById('sketchClearBtn');
+  const saveBtn = document.getElementById('sketchSaveBtn');
+  if (!canvas || !toggleBtn) return;
+
+  const ctx = canvas.getContext('2d');
+  let drawing = false;
+
+  function fitCanvas() {
+    const ratio = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    const snapshot = canvas.width > 0 && canvas.height > 0 ? canvas.toDataURL() : null;
+    canvas.width = Math.round(rect.width * ratio);
+    canvas.height = Math.round(rect.height * ratio);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 4;
+
+    if (snapshot) {
+      const img = new Image();
+      img.onload = () => {
+        ctx.drawImage(img, 0, 0, rect.width, rect.height);
+      };
+      img.src = snapshot;
+    }
+  }
+
+  function setSketchOpen(open) {
+    section.hidden = !open;
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    toggleBtn.innerHTML = open
+      ? '<span>✨</span><span>Tutup Coret-Coret</span>'
+      : '<span>✏️</span><span>Buka Kotak Coret-Coret</span>';
+
+    if (open) {
+      requestAnimationFrame(() => {
+        fitCanvas();
+      });
+    }
+  }
+
+  toggleBtn.addEventListener('click', () => {
+    setSketchOpen(section.hidden);
+  });
+
+  closeBtn?.addEventListener('click', () => {
+    setSketchOpen(false);
+  });
+
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(() => {
+      if (!section.hidden) fitCanvas();
+    }).observe(canvas);
+  } else {
+    window.addEventListener('resize', () => {
+      if (!section.hidden) fitCanvas();
+    });
+  }
+
+  function getPos(e) {
+    const r = canvas.getBoundingClientRect();
+    return {
+      x: e.clientX - r.left,
+      y: e.clientY - r.top,
+    };
+  }
+
+  // Ambil 1 warna saat mulai menekan/menulis, lalu pertahankan selama masih digores
+  canvas.addEventListener('pointerdown', (e) => {
+    drawing = true;
+    const p = getPos(e);
+    ctx.strokeStyle = strokeColors[colorIndex % strokeColors.length];
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+    ctx.lineTo(p.x + 0.1, p.y + 0.1);
+    ctx.stroke();
+    canvas.setPointerCapture(e.pointerId);
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (!drawing) return;
+    const p = getPos(e);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+  });
+
+  // Saat selesai / lepas goresan, geser indeks warna untuk coretan berikutnya
+  function stopDrawing() {
+    if (!drawing) return;
+    drawing = false;
+    ctx.closePath();
+    colorIndex++;
+  }
+
+  canvas.addEventListener('pointerup', stopDrawing);
+  canvas.addEventListener('pointercancel', stopDrawing);
+
+  clearBtn?.addEventListener('click', () => {
+    const rect = canvas.getBoundingClientRect();
+    ctx.clearRect(0, 0, rect.width, rect.height);
+  });
+
+  saveBtn?.addEventListener('click', () => {
+    const rect = canvas.getBoundingClientRect();
+    const exportCanvas = document.createElement('canvas');
+    exportCanvas.width = canvas.width;
+    exportCanvas.height = canvas.height;
+    const ectx = exportCanvas.getContext('2d');
+    const ratio = window.devicePixelRatio || 1;
+    ectx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ectx.fillStyle = '#FFFDF9';
+    ectx.fillRect(0, 0, rect.width, rect.height);
+    ectx.drawImage(canvas, 0, 0, rect.width, rect.height);
+
+    const link = document.createElement('a');
+    link.download = 'fatin-guest-sketch.png';
+    link.href = exportCanvas.toDataURL('image/png');
+    link.click();
+  });
+})();
+// ====== SAMAKAN FONT SEMUA JUDUL DENGAN TULISAN "FATIN" ======
+(function syncTitleFontWithFatin() {
+  function applyFatinScriptToTitles() {
+    // Cari elemen di hero yang berisi teks "Fatin" (bukan navbar & bukan tombol sosmed)
+    const heroCandidates = document.querySelectorAll('header span, header p, header h1, header div, .hero span, .hero p, .hero h1, .hero div');
+    let fatinFont = '';
+
+    for (const el of heroCandidates) {
+      if (el.closest('nav') || el.closest('a') || el.closest('button')) continue;
+      const text = (el.textContent || '').trim();
+      if (text.includes('Fatin') && el.children.length === 0) {
+        const computed = window.getComputedStyle(el).fontFamily;
+        if (computed) {
+          fatinFont = computed;
+          break;
+        }
+      }
+    }
+
+    const targetFont = fatinFont || "'Great Vibes', cursive";
+
+    // Terapkan ke semua judul section & judul besar di Contact
+    const titles = document.querySelectorAll('h2, .section-title, #contact h2, #contact h3');
+    titles.forEach((title) => {
+      title.style.fontFamily = targetFont;
+      title.style.fontStyle = 'normal';
+      title.style.fontWeight = '400';
+      title.style.letterSpacing = '0.5px';
+      title.style.lineHeight = '1.25';
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyFatinScriptToTitles);
+  } else {
+    applyFatinScriptToTitles();
+  }
+  window.addEventListener('load', applyFatinScriptToTitles);
+})();
+
+// ====== JAGA KANVAS CORET-CORET BERSIH DARI STIKER ======
+(function keepSketchCanvasClean() {
+  const sketchSection = document.getElementById("retroSketchSection");
+  const canvas = document.getElementById("retroSketchCanvas");
+  if (!sketchSection || !canvas) return;
+
+  // Cegah event di dalam kanvas memicu listener stiker di luar kanvas
+  ["pointerdown", "pointermove", "pointerup", "click", "mousedown", "mouseup"].forEach((evtName) => {
+    canvas.addEventListener(
+      evtName,
+      (e) => {
+        e.stopPropagation();
+      },
+      false
+    );
+  });
+
+  // Hapus stiker jika ada yang sempat masuk ke dalam kotak coret-coret
+  const cleanObserver = new MutationObserver((mutations) => {
+    for (const m of mutations) {
+      for (const node of m.addedNodes) {
+        if (!(node instanceof HTMLElement)) continue;
+        const isStickerNode =
+          node.classList.contains("placed-sticker") ||
+          node.classList.contains("sticker-item") ||
+          node.classList.contains("pop-sticker") ||
+          node.dataset.sticker !== undefined;
+
+        if (isStickerNode && sketchSection.contains(node)) {
+          node.remove();
+        }
+      }
+    }
+  });
+
+  cleanObserver.observe(sketchSection, { childList: true, subtree: true });
+})();
+// ====== STIKER HILANG OTOMATIS SETELAH 10 DETIK (SUPER AMAN) ======
+(function initStickerAutoExpire10s() {
+  const LIFETIME_MS = 10 * 1000;
+  const STORAGE_KEY = 'fatin_cursor_stickers';
+
+  document.addEventListener('click', () => {
+    setTimeout(() => {
+      try {
+        if (typeof userStickers === 'undefined' || !Array.isArray(userStickers)) return;
+        const now = Date.now();
+        let changed = false;
+
+        for (let i = 0; i < userStickers.length; i++) {
+          if (userStickers[i] && typeof userStickers[i].createdAt !== 'number') {
+            userStickers[i].createdAt = now;
+            changed = true;
+          }
+        }
+
+        if (changed) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(userStickers));
+        }
+      } catch (_) {}
+    }, 0);
+  });
+
+  setInterval(() => {
+    try {
+      if (typeof userStickers === 'undefined' || typeof drawStickers !== 'function') return;
+      const now = Date.now();
+      const beforeLen = userStickers.length;
+
+      for (let i = userStickers.length - 1; i >= 0; i--) {
+        const item = userStickers[i];
+        if (!item) continue;
+        if (typeof item.createdAt !== 'number') {
+          item.createdAt = now;
+        } else if (now - item.createdAt >= LIFETIME_MS) {
+          userStickers.splice(i, 1);
+        }
+      }
+
+      if (userStickers.length !== beforeLen) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(userStickers));
+        drawStickers();
+      }
+    } catch (_) {}
+  }, 1000);
+})();
