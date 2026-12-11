@@ -27,7 +27,7 @@
       } }
     }
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=7">
+ <link rel="stylesheet" href="assets/css/style.css?v=15">
   <style type="text/tailwindcss">
     @layer components {
       .win   { @apply bg-white dark:bg-[#363B78] border-4 border-navy rounded-2xl shadow-[10px_10px_0_#1E224A] dark:shadow-[10px_10px_0_#0F1230] overflow-hidden; }
@@ -169,11 +169,12 @@
     </div>
   </section>
 
-  <!-- PROJECTS (SCRAPBOOK GRID) -->
+ <!-- PROJECTS (SCRAPBOOK GRID) -->
   <section id="projects" class="py-16">
     <div class="max-w-6xl mx-auto px-6">
       <h2 class="title">Featured Projects</h2>
       <div id="projectGrid" class="flex flex-wrap justify-center gap-6 mt-9"></div>
+      <div id="projectLoadMoreWrap" class="flex justify-center mt-8"></div>
     </div>
   </section>
 	
@@ -182,6 +183,7 @@
     <div class="max-w-6xl mx-auto px-6">
       <h2 class="title">Certificates &amp; Achievements</h2>
       <div id="certGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-4 mt-9 items-stretch"></div>
+      <div id="certLoadMoreWrap" class="flex justify-center mt-8"></div>
     </div>
   </section>
 
@@ -308,6 +310,6 @@
     </div>
   </div>
 
-  <script src="assets/js/script.js?v=7"></script>
+  <script src="assets/js/script.js?v=15"></script>
 </body>
 </html>

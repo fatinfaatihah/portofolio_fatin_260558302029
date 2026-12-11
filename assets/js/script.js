@@ -32,6 +32,22 @@ const projects = [
     demo: 'https://portal-game-sd.vercel.app/',
     code: 'https://github.com/fatinfaatihah/gameGemini.git',
     image: 'assets/img/deliveryGame1.png'
+  },
+  {
+    title: 'E-Report — Sistem Pengaduan Warga',
+    tags: ['Web App', 'Pengaduan', 'Responsive'],
+    desc: 'Platform aspirasi dan pengaduan warga berbasis web untuk melaporkan permasalahan lingkungan secara mudah, cepat, dan transparan lengkap dengan pelacakan status penanganan.',
+    demo: 'https://pengaduan.fatin.my.id',
+    code: 'https://github.com/fatinfaatihah/e-report.git',
+    image: 'assets/img/eReport.png'
+  },
+  {
+    title: 'IDNweb — Company Profile',
+    tags: ['Company Profile', 'Web & Mobile', 'UI'],
+    desc: 'Website company profile untuk layanan pengembangan web, hosting, dan inovasi aplikasi mobile dengan tampilan modern dan responsif.',
+    demo: 'https://companyprofile.fatin.my.id',
+    code: 'https://github.com/fatinfaatihah/companyProfile.git',
+    image: 'assets/img/companyProfile.png'
   }
 ];
 
@@ -41,6 +57,7 @@ const certs = [
   { icon: '⚡', title: 'Sertifikat JavaScript-Intermediate', issuer: 'HackerRank', date: 'November 2026', skill: '', link: '', image: 'assets/img/sertifikat-03.png' },
   { icon: '🎨', title: 'Sertifikat CSS-Basic', issuer: 'HackerRank', date: 'November 2026', skill: '', link: '', image: 'assets/img/sertifikat-04.png' },
   { icon: '🤖', title: 'Sertifikat Introduction to Generative AI', issuer: 'IBM SkillsBuild', date: 'November 2026', skill: '', link: '', image: 'assets/img/sertifikat-05.png' },
+  { icon: '🌐', title: 'Sertifikat Website Development: Front End', issuer: 'MySkill', date: 'November 2026', skill: '', link: '', image: 'assets/img/sertifikat-06.png' },
 ];
 
 // 1. RENDER SKILLS CAROUSEL
@@ -87,17 +104,30 @@ function moveSkill(step) {
 
 renderSkillsCarousel();
 
-// 2. RENDER PROJECTS
-const projectGrid = document.getElementById('projectGrid');
-if (projectGrid) {
-  projectGrid.innerHTML = projects.map((p, i) => {
-    const tilts = [
-      '-rotate-2 md:translate-y-3',
-      'rotate-1 md:-translate-y-4',
-      '-rotate-1 md:translate-y-1'
-    ];
+// 2. RENDER PROJECTS (MAKS 3 DI AWAL + TOMBOL MUAT LEBIH BANYAK)
+const INITIAL_PROJECTS_COUNT = 3;
+let showAllProjects = false;
+
+function renderProjects() {
+  const projectGrid = document.getElementById('projectGrid');
+  const loadMoreWrap = document.getElementById('projectLoadMoreWrap');
+  if (!projectGrid) return;
+
+  const visibleProjects = showAllProjects
+    ? projects
+    : projects.slice(0, INITIAL_PROJECTS_COUNT);
+
+  const tilts = [
+    '-rotate-2 md:translate-y-3',
+    'rotate-1 md:-translate-y-4',
+    '-rotate-1 md:translate-y-1'
+  ];
+  const tabColors = ['bg-pinky', 'bg-sky2', 'bg-lav', 'bg-pinky', 'bg-sky2'];
+
+  projectGrid.innerHTML = visibleProjects.map((p, i) => {
     const tiltClass = tilts[i % tilts.length];
     const num = String(i + 1).padStart(2, '0');
+    const tagBg = tabColors[i % tabColors.length];
 
     return `
       <article class="paper-card relative w-full md:w-[calc(33.333%-18px)] flex flex-col justify-between
@@ -111,7 +141,7 @@ if (projectGrid) {
           </div>
           <div class="flex items-center justify-between gap-2 mb-1">
             <span class="font-serif italic font-black text-2xl text-navy dark:text-pinky">${num}</span>
-            <div class="flex flex-wrap justify-end">${p.tags.map(t => `<span class="tag !mb-0 text-[10px] px-2 py-0.5">${t}</span>`).join('')}</div>
+            <div class="flex flex-wrap justify-end">${p.tags.map(t => `<span class="tag ${tagBg} !mb-0 text-[10px] px-2 py-0.5">${t}</span>`).join('')}</div>
           </div>
           <h3 class="font-serif font-bold text-xl my-1.5 leading-snug">${p.title}</h3>
           <p class="text-xs sm:text-sm mb-5 opacity-90">${p.desc}</p>
@@ -123,15 +153,46 @@ if (projectGrid) {
       </article>
     `;
   }).join('');
+
+  if (loadMoreWrap) {
+    if (projects.length > INITIAL_PROJECTS_COUNT) {
+      const remaining = projects.length - INITIAL_PROJECTS_COUNT;
+      loadMoreWrap.innerHTML = `
+        <button type="button" onclick="toggleAllProjects(event)" class="btn btn-sm !bg-white dark:!bg-sky2">
+          ${showAllProjects ? 'Tampilkan Lebih Sedikit ↑' : `Muat Lebih Banyak ↓`}
+        </button>
+      `;
+    } else {
+      loadMoreWrap.innerHTML = '';
+    }
+  }
 }
 
-// 3. RENDER CERTIFICATES
-const certGrid = document.getElementById('certGrid');
-if (certGrid) {
+function toggleAllProjects(event) {
+  if (event) event.stopPropagation();
+  showAllProjects = !showAllProjects;
+  renderProjects();
+}
+
+renderProjects();
+
+// 3. RENDER CERTIFICATES (MAKS 5 DI AWAL + TOMBOL MUAT LEBIH BANYAK)
+const INITIAL_CERTS_COUNT = 5;
+let showAllCerts = false;
+
+function renderCertificates() {
+  const certGrid = document.getElementById('certGrid');
+  const loadMoreWrap = document.getElementById('certLoadMoreWrap');
+  if (!certGrid) return;
+
+  const visibleCerts = showAllCerts
+    ? certs
+    : certs.slice(0, INITIAL_CERTS_COUNT);
+
   const fanAngles = ['-rotate-3 translate-y-3', '-rotate-1 translate-y-1', 'rotate-0 -translate-y-1', 'rotate-1 translate-y-1', 'rotate-3 translate-y-3'];
   const tabColors = ['bg-pinky', 'bg-sky2', 'bg-lav', 'bg-pinky', 'bg-sky2'];
 
-  certGrid.innerHTML = certs.map((c, i) => {
+  certGrid.innerHTML = visibleCerts.map((c, i) => {
     const angle = fanAngles[i % fanAngles.length];
     const tabBg = tabColors[i % tabColors.length];
 
@@ -156,7 +217,28 @@ if (certGrid) {
       </article>
     `;
   }).join('');
+
+  if (loadMoreWrap) {
+    if (certs.length > INITIAL_CERTS_COUNT) {
+      const remaining = certs.length - INITIAL_CERTS_COUNT;
+      loadMoreWrap.innerHTML = `
+        <button type="button" onclick="toggleAllCerts(event)" class="btn btn-sm !bg-white dark:!bg-sky2">
+          ${showAllCerts ? 'Tampilkan Lebih Sedikit ↑' : `Muat Lebih Banyak ↓`}
+        </button>
+      `;
+    } else {
+      loadMoreWrap.innerHTML = '';
+    }
+  }
 }
+
+function toggleAllCerts(event) {
+  if (event) event.stopPropagation();
+  showAllCerts = !showAllCerts;
+  renderCertificates();
+}
+
+renderCertificates();
 
 // ====== CREDENTIAL MODAL ======
 const modal = document.getElementById('modal');
